@@ -4,11 +4,13 @@ import com.aranaira.magichem.MagiChemMod;
 import com.aranaira.magichem.config.ServerConfig;
 import com.aranaira.magichem.foundation.IKeepsInventoryOnBreak;
 import com.aranaira.magichem.foundation.IMateriaProvisionRequester;
+import com.aranaira.magichem.foundation.Triplet;
 import com.aranaira.magichem.foundation.saveddata.CenserWorkingAreasSD;
 import com.aranaira.magichem.gui.NourishingCenserMenu;
 import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.networking.ParticleSpawnAnointingS2CPacket;
 import com.aranaira.magichem.registry.BlockEntitiesRegistry;
+import com.aranaira.magichem.registry.BlockRegistry;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.aranaira.magichem.util.InventoryHelper;
 import com.aranaira.magichem.util.render.ColorUtils;
@@ -18,14 +20,19 @@ import com.mna.items.ItemInit;
 import com.mna.items.runes.RuneMarkingPair;
 import com.mna.particles.types.movers.ParticleLerpMover;
 import com.mna.tools.math.Vector3;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -35,6 +42,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -49,6 +57,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 
@@ -61,7 +70,7 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
         MINIMUM_OPERATING_AREA = 9, MAXIMUM_OPERATING_AREA = 900, LIST_ITERATION_LIMIT = 20,
         SLOT_COUNT = 3,
         SLOT_MARK_PAIR = 0, SLOT_MATERIA_INPUT = 1, SLOT_MATERIA_OUTPUT = 2;
-    private boolean isOverlapping = false;
+    private boolean isOverlapping = false, resetOperatingAreaToDefaultNextTick = false;
     public static final MateriaItem ESSENTIA_NOURISHING = ItemRegistry.getEssentiaMap(false, false).get("nourishing");
     private static final Random r = new Random();
 
@@ -71,13 +80,14 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
             if(slot == SLOT_MARK_PAIR) {
                 final ItemStack markStack = getStackInSlot(SLOT_MARK_PAIR);
                 if(markStack.isEmpty() || !markStack.hasTag()) {
-                    operatingArea = createDefaultAABB(getBlockPos());
+                    resetOperatingAreaToDefaultNextTick = true;
                 } else {
                     CompoundTag nbt = markStack.getTag();
-                    if(nbt.contains("mark")) {
+                    if(nbt != null && nbt.contains("mark")) {
                         readAABB(nbt.getCompound("mark"));
+                        resetOperatingAreaToDefaultNextTick = false;
                     } else {
-                        operatingArea = null;
+                        resetOperatingAreaToDefaultNextTick = true;
                     }
                     index = -1;
                 }
@@ -112,8 +122,10 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
     };
 
     @NotNull
-    private static AABB createDefaultAABB(BlockPos blockPos) {
-        return new AABB(blockPos.offset(-8, -1, -8), blockPos.offset(8, 1, 8));
+    private static void createDefaultAABB(NourishingCenserBlockEntity pEntity, BlockPos pPos) {
+        pEntity.operatingArea = new AABB(pPos.offset(-8, -1, -8), pPos.offset(8, 1, 8));
+        pEntity.cornerOne = new BlockPos((int)pEntity.operatingArea.minX, (int)pEntity.operatingArea.minY, (int)pEntity.operatingArea.minZ);
+        pEntity.cornerTwo = new BlockPos((int)pEntity.operatingArea.maxX, (int)pEntity.operatingArea.maxY, (int)pEntity.operatingArea.maxZ);
     }
 
     private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
@@ -176,7 +188,7 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
         if(cornerOne != null && cornerTwo != null) {
             operatingArea = new AABB(cornerOne, cornerTwo);
         } else {
-            operatingArea = createDefaultAABB(getBlockPos());
+            createDefaultAABB(this, getBlockPos());
         }
 
         if(level != null && !level.isClientSide() && level.getServer() != null) {
@@ -259,6 +271,10 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
     }
 
     public int getMateriaCost() {
+        if(operatingArea == null) {
+            createDefaultAABB(this, getBlockPos());
+        }
+
         float lerp = (getOperatingAreaSize() - MINIMUM_OPERATING_AREA) / (float)(MAXIMUM_OPERATING_AREA - MINIMUM_OPERATING_AREA);
         lerp = Math.max(0, Math.min(1, lerp * 2));
         float weightedLerp = 1f - ((1f - lerp) * (1f - lerp) * (1f - lerp));
@@ -273,42 +289,45 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
 
     @Override
     public void packDataToBlockItem() {
+        ItemStack stack = new ItemStack(BlockRegistry.NOURISHING_CENSER.get());
 
+        CompoundTag nbt = new CompoundTag();
+        nbt.put("inventory", itemHandler.serializeNBT());
+        nbt.putInt("droplets", droplets);
+        if(cornerOne != null)
+            nbt.putLong("cornerOne", cornerOne.asLong());
+        if(cornerTwo != null)
+            nbt.putLong("cornerTwo", cornerTwo.asLong());
+
+        stack.setTag(nbt);
+
+        Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
     }
 
     @Override
     public void unpackDataFromNBT(CompoundTag pNBT) {
-
-    }
-
-    @Override
-    public boolean allowIncreasedDeliverySize() {
-        return false;
-    }
-
-    @Override
-    public boolean needsProvisioning() {
-        return false;
-    }
-
-    @Override
-    public Map<MateriaItem, Integer> getProvisioningNeeds() {
-        return null;
-    }
-
-    @Override
-    public void setProvisioningInProgress(MateriaItem pMateriaItem) {
-
-    }
-
-    @Override
-    public void cancelProvisioningInProgress(MateriaItem pMateriaItem) {
-
-    }
-
-    @Override
-    public void provide(ItemStack pStack) {
-
+        if(pNBT.contains("inventory")) {
+            CompoundTag inventoryTag = pNBT.getCompound("inventory");
+            int size = inventoryTag.getInt("Size");
+            if (size == SLOT_COUNT) {
+                itemHandler.deserializeNBT(inventoryTag);
+            } else if (getLevel() != null && getLevel().isClientSide()) {
+                final LocalPlayer player = Minecraft.getInstance().player;
+                if (player != null) {
+                    MutableComponent msg = Component.translatable("feedback.warning.inventory_size_mismatch.part1")
+                            .append(Component.translatable("block.magichem.grand_centrifuge").withStyle(ChatFormatting.GOLD))
+                            .append(Component.translatable("feedback.warning.inventory_size_mismatch.part2"));
+                    player.displayClientMessage(msg, false);
+                }
+            }
+        }
+        if (pNBT.contains("droplets")) {
+            droplets = pNBT.getInt("grime");
+        }
+        if (pNBT.contains("cornerOne") && pNBT.contains("cornerTwo")) {
+            cornerOne = BlockPos.of(pNBT.getLong("cornerOne"));
+            cornerTwo = BlockPos.of(pNBT.getLong("cornerTwo"));
+        }
     }
 
     @Override
@@ -347,7 +366,7 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
                     if (pLevel.getGameTime() % 6 == 0) {
                         int[] color = ColorUtils.getRGBAIntTintFromPackedInt(0x7cc55f);
                         if (entity.operatingArea == null) {
-                            entity.operatingArea = createDefaultAABB(pPos);
+                            return;
                         }
                         Vector3 origin = new Vector3(
                                 entity.operatingArea.minX + (entity.operatingArea.maxX + 1 - entity.operatingArea.minX) * r.nextDouble(),
@@ -373,6 +392,12 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
             }
             else {
                 boolean changed = false;
+
+                if(entity.resetOperatingAreaToDefaultNextTick) {
+                    createDefaultAABB(entity, pPos);
+                    changed = true;
+                    entity.resetOperatingAreaToDefaultNextTick = false;
+                }
 
                 if(pLevel.getGameTime() % 120 == 0) {
                     changed = syncWithLevelData(pLevel, pPos.asLong(), entity);
@@ -410,7 +435,7 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
                         entity.operatingArea = new AABB(entity.cornerOne.getX(), entity.cornerOne.getY(), entity.cornerOne.getZ(), entity.cornerTwo.getX(), entity.cornerTwo.getY(), entity.cornerTwo.getZ());
                     }
                     else {
-                        entity.operatingArea = createDefaultAABB(entity.getBlockPos());
+                        createDefaultAABB(entity, entity.getBlockPos());
                     }
                     changed = true;
                 }
@@ -482,7 +507,7 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
             final AABB query = censerData.getAABBForCenser(pLongPos);
             if(!query.equals(pEntity.operatingArea)) {
                 if(pEntity.operatingArea == null) {
-                    pEntity.operatingArea = createDefaultAABB(pEntity.getBlockPos());
+                    createDefaultAABB(pEntity, pEntity.getBlockPos());
                 }
                 censerData.addOrUpdateCenser(pLongPos, pEntity.operatingArea);
                 changed = true;
@@ -500,5 +525,68 @@ public class NourishingCenserBlockEntity extends BlockEntity implements MenuProv
         }
 
         return changed;
+    }
+
+    ////////////////////
+    // MATERIA PROVISION AND SHLORPS
+    ////////////////////
+
+    private final NonNullList<MateriaItem> activeProvisionRequests = NonNullList.create();
+
+    @Override
+    public boolean allowIncreasedDeliverySize() {
+        return false;
+    }
+
+    @Override
+    public boolean needsProvisioning() {
+        final ItemStack materia = itemHandler.getStackInSlot(SLOT_MATERIA_INPUT);
+        if(materia.getItem() == ItemRegistry.DEBUG_ORB.get()) return false;
+        if(materia.isEmpty()) return true;
+        return materia.getCount() < 32;
+    }
+
+    @Override
+    public Map<MateriaItem, Integer> getProvisioningNeeds() {
+        Map<MateriaItem, Integer> result = new HashMap<>();
+
+        //Don't report that we have a materia need if there's already a pile incoming
+        if(!activeProvisionRequests.contains(ESSENTIA_NOURISHING)) {
+
+            //Otherwise, only report that Essentia is necessary if we're below half capacity
+            final ItemStack inputQuery = itemHandler.getStackInSlot(SLOT_MATERIA_INPUT);
+            if (inputQuery.getCount() < inputQuery.getMaxStackSize() / 2) {
+                int needed = Math.min(32, inputQuery.getMaxStackSize() - inputQuery.getCount());
+                if (needed > 0)
+                    result.put(ESSENTIA_NOURISHING, needed);
+            }
+        }
+
+        return result;
+    }
+
+    @Override
+    public void setProvisioningInProgress(MateriaItem pMateriaItem) {
+        if(!activeProvisionRequests.contains(pMateriaItem))
+            activeProvisionRequests.add(pMateriaItem);
+    }
+
+    @Override
+    public void cancelProvisioningInProgress(MateriaItem pMateriaItem) {
+        activeProvisionRequests.remove(pMateriaItem);
+    }
+
+    @Override
+    public void provide(ItemStack pStack) {
+        if(pStack.getItem() == ESSENTIA_NOURISHING) {
+            activeProvisionRequests.remove(ESSENTIA_NOURISHING);
+            ItemStack inputQuery = itemHandler.getStackInSlot(SLOT_MATERIA_INPUT);
+            if(inputQuery.isEmpty()) {
+                itemHandler.setStackInSlot(SLOT_MATERIA_INPUT, pStack);
+            } else {
+                inputQuery.grow(pStack.getCount());
+            }
+            syncAndSave();
+        }
     }
 }

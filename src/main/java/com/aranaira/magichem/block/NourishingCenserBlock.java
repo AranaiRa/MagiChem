@@ -1,5 +1,6 @@
 package com.aranaira.magichem.block;
 
+import com.aranaira.magichem.block.entity.AcidBasinBlockEntity;
 import com.aranaira.magichem.block.entity.NourishingCenserBlockEntity;
 import com.aranaira.magichem.foundation.saveddata.CenserWorkingAreasSD;
 import com.aranaira.magichem.registry.BlockEntitiesRegistry;
@@ -79,6 +80,13 @@ public class NourishingCenserBlock extends BaseEntityBlock {
             final CenserWorkingAreasSD censerData = CenserWorkingAreasSD.getCenserData(pLevel);
             if(censerData != null)
                 censerData.removeCenser(pPos.asLong());
+
+            if (pState.getBlock() != pNewState.getBlock()) {
+                BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
+                if(blockEntity instanceof NourishingCenserBlockEntity ncbe) {
+                    ncbe.packDataToBlockItem();
+                }
+            }
         }
 
         super.destroy(pLevel, pPos, pState);
