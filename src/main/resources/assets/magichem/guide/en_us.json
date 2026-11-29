@@ -14747,5 +14747,100 @@
       }
     ]
   },
+  "Nourishing Censer": {
+    "index": "0",
+    "category": "magichem_wonders",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Nourishing Censer"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "A "
+          },
+          {
+            "text": "Nourishing Censer",
+            "color": "dark_purple"
+          },
+          {
+            "text": " is a simple device that diffuses "
+          },
+          {
+            "text": "Nourishing Essentia",
+            "color": "dark_purple"
+          },
+          {
+            "text": " to a nearby farm, occasionally causing large spurts in crop growth.\n\nBy default, a Nourishing Censer monitors an area that reaches out "
+          },
+          {
+            "text": "8 blocks",
+            "color": "dark_purple"
+          },
+          {
+            "text": " out horizontally and "
+          },
+          {
+            "text": "1 block",
+            "color": "dark_purple"
+          },
+          {
+            "text": " up and down, though you can supply a "
+          },
+          {
+            "text": "Rune of Marking Pair",
+            "color": "dark_purple"
+          },
+          {
+            "text": " to define an area of your choice.\n\nA Nourishing Censer can be used alongside a "
+          },
+          {
+            "text": "Raincloud in a Bottle",
+            "color": "dark_purple"
+          },
+          {
+            "text": " and the "
+          },
+          {
+            "text": "Water Plants",
+            "color": "dark_purple"
+          },
+          {
+            "text": " Construct task, but if two Censers are configured to boost an overlapping area then "
+          },
+          {
+            "text": "both Censers will be disabled",
+            "color": "dark_purple"
+          },
+          {
+            "text": ".\n\nNourishing Censers use less materia and operate faster when focused on a smaller area. A Nourishing Censer cannot boost an area larger than "
+          },
+          {
+            "text": "900 blocks",
+            "color": "dark_purple"
+          },
+          {
+            "text": " or smaller than "
+          },
+          {
+            "text": "9 blocks",
+            "color": "dark_purple"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "crafting",
+        "location": "magichem:shaped/nourishing_censer"
+      }
+    ]
+  },
   "version": "1.0.0a"
 }
