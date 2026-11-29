@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,8 +21,17 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 public class SpellwroughtOrnamentBlock extends Block {
     public static final VoxelShape
-        VOXEL_SHAPE_BASE, VOXEL_SHAPE_GEM, VOXEL_SHAPE_ERROR,
-        VOXEL_SHAPE_AGGREGATE_NS, VOXEL_SHAPE_AGGREGATE_EW;
+        VOXEL_SHAPE_BASE;
+    public static final VoxelShape VOXEL_SHAPE_GEM;
+    public static final VoxelShape VOXEL_SHAPE_ERROR;
+
+    @Override
+    public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+        return 3.0F;
+    }
+
+    public static final VoxelShape VOXEL_SHAPE_AGGREGATE_NS;
+    public static final VoxelShape VOXEL_SHAPE_AGGREGATE_EW;
 
     public SpellwroughtOrnamentBlock(Properties pProperties) {
         super(pProperties);
