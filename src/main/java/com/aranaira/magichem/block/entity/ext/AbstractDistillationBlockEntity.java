@@ -21,6 +21,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -54,7 +55,9 @@ public abstract class AbstractDistillationBlockEntity extends AbstractBlockEntit
     protected ItemStackHandler itemHandler;
     protected List<AbstractDirectionalPluginBlockEntity> pluginDevices = new ArrayList<>();
     protected DistillationFabricationRecipe currentRecipe;
+    protected Item cachedNoRecipeItem = null;
     protected FluidDistillationFabricationRecipe currentFluidRecipe;
+    protected Fluid cachedNoRecipeFluid = null;
     protected FluidStack inputTank = FluidStack.EMPTY;
     protected final LazyOptional<IFluidHandler> lazyFluidHandler;
 
@@ -401,25 +404,41 @@ public abstract class AbstractDistillationBlockEntity extends AbstractBlockEntit
 
     protected static DistillationFabricationRecipe getRecipeInSlot(AbstractDistillationBlockEntity entity, int slot) {
         Level level = entity.level;
+        if(entity.itemHandler.getStackInSlot(slot).isEmpty() || entity.cachedNoRecipeItem == entity.itemHandler.getStackInSlot(slot).getItem()) {
+            entity.cachedNoRecipeFluid = null;
+            return null;
+        }
 
         DistillationFabricationRecipe recipe = DistillationFabricationRecipe.getDistillingRecipe(level, entity.itemHandler.getStackInSlot(slot));
 
         if(recipe != null) {
+            entity.cachedNoRecipeItem = null;
+            entity.cachedNoRecipeFluid = null;
             return recipe;
         }
 
+        entity.cachedNoRecipeItem = entity.itemHandler.getStackInSlot(slot).getItem();
+        entity.cachedNoRecipeFluid = null;
         return null;
     }
 
     protected static FluidDistillationFabricationRecipe getRecipeInTank(AbstractDistillationBlockEntity entity) {
         Level level = entity.level;
+        if(entity.inputTank.isEmpty() || entity.cachedNoRecipeFluid == entity.inputTank.getFluid()) {
+            entity.cachedNoRecipeItem = null;
+            return null;
+        }
 
         FluidDistillationFabricationRecipe recipe = FluidDistillationFabricationRecipe.getDistillingRecipe(level, entity.inputTank.getFluid());
 
         if(recipe != null) {
+            entity.cachedNoRecipeItem = null;
+            entity.cachedNoRecipeFluid = null;
             return recipe;
         }
 
+        entity.cachedNoRecipeItem = null;
+        entity.cachedNoRecipeFluid = entity.inputTank.getFluid();
         return null;
     }
 
