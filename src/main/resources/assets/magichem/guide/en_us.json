@@ -14597,14 +14597,21 @@
             "color": "dark_purple"
           },
           {
-            "text": " and a placeable decoration.\n\n"
+            "text": " and a placeable decoration that counts as "
+          },
+          {
+            "text": "four bookshelves",
+            "color": "dark_purple"
+          },
+          {
+            "text": " for Enchanting Tables.\n\nThe "
           },
           {
             "text": "Spelldross",
             "color": "dark_purple"
           },
           {
-            "text": " is made by "
+            "text": " used to create the Ornament is made by "
           },
           {
             "text": "Fulminating",

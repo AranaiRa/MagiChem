@@ -27,7 +27,7 @@ public class SpellwroughtOrnamentBlock extends Block {
 
     @Override
     public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
-        return 3.0F;
+        return 4.0F;
     }
 
     public SpellwroughtOrnamentBlock(Properties pProperties) {
