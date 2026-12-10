@@ -1,6 +1,7 @@
 {
   "type": "mna:manaweaving-recipe",
   "output": "magichem:aristose",
+  "quantity": 3,
   "tier": 2,
   "items": [
     "minecraft:blue_orchid",
