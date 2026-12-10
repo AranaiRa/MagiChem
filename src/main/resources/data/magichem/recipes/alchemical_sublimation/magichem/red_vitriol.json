@@ -1,7 +1,7 @@
 {
   "type": "magichem:sublimation",
-  "tier": 5,
-  "wisdom": 3,
+  "tier": 4,
+  "wisdom": 2,
   "object": {
     "item": "magichem:red_vitriol"
   },

@@ -1,7 +1,7 @@
 {
   "type": "magichem:sublimation",
-  "tier": 4,
-  "wisdom": 2,
+  "tier": 3,
+  "wisdom": 1,
   "object": {
     "item": "magichem:regulus_of_gold"
   },

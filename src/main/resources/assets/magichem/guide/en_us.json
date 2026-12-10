@@ -10873,7 +10873,14 @@
             "color": "dark_purple"
           },
           {
-            "text": ".\n\nSimple Acid will not damage blocks when placed in the world."
+            "text": ".\n\nSimple Acid will not damage blocks when placed in the world.\n\nUsing Aristose on a "
+          },
+          {
+            "text": "Brimming Urn",
+            "color": "dark_purple"
+          },
+          {
+            "text": " containing water will convert the urn's contents into Simple Acid (provided you have enough Aristose in your hand)."
           }
         ]
       },

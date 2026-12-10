@@ -1,7 +1,7 @@
 {
   "type": "magichem:sublimation",
-  "tier": 4,
-  "wisdom": 3,
+  "tier": 3,
+  "wisdom": 1,
   "object": {
     "item": "magichem:diavrosite_block_budding"
   },
