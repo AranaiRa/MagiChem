@@ -4,7 +4,7 @@ import com.aranaira.magichem.block.entity.ActuatorEarthBlockEntity;
 import com.aranaira.magichem.block.entity.PrismaticConduitBlockEntity;
 import com.aranaira.magichem.registry.BlockEntitiesRegistry;
 import com.mna.api.affinity.Affinity;
-import com.mna.blocks.artifice.EldrinConduitBlock;
+import com.mna.blocks.artifice.eldrin.EldrinConduitBlock;
 import com.mna.capabilities.worlddata.WorldMagicProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;

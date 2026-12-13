@@ -10,8 +10,8 @@ public class CommandRegistry {
     @SubscribeEvent
     public static void onCommandsRegister(RegisterCommandsEvent event) {
         MagiChemCommand.register(event.getDispatcher());
-        if (MagiChemMod.INSTANCE.isDebug) {
-            CommandStructureDiff.register(event.getDispatcher());
-        }
+//        if (MagiChemMod.INSTANCE.isDebug) {
+//            CommandStructureDiff.register(event.getDispatcher());
+//        }
     }
 }
