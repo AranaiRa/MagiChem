@@ -158,7 +158,6 @@ public class CommonEventHandler {
             TAG_MAGICHEM_NODECAY = ItemTags.create(new ResourceLocation(MagiChemMod.MODID, "no_item_decay")),
             TAG_MAGICHEM_SENTINELS_PLACKART_VALID = ItemTags.create(new ResourceLocation(MagiChemMod.MODID, "sentinels_plackart_valid"));
     private static final Random r = new Random();
-    private static final HashSet<UUID> playersGivenWarning = new HashSet<>();
     private static final HashMap<UUID, CachedArmorData> CACHED_ARMORS = new HashMap<>();
 
     public CommonEventHandler() {}
@@ -413,13 +412,6 @@ public class CommonEventHandler {
             }
         }
         else if(event.getEntity() instanceof ServerPlayer sp && !sp.level().isClientSide()) {
-            if(!ModList.get().isLoaded("mnapfixes")) {
-                if (!playersGivenWarning.contains(sp.getUUID())) {
-                    sp.sendSystemMessage(Component.translatable("feedback.warning.api_bug_tier_tooltips"));
-                    playersGivenWarning.add(sp.getUUID());
-                }
-            }
-
             if(CACHED_ARMORS.containsKey(sp.getUUID())) {
                 CACHED_ARMORS.get(sp.getUUID()).snapshot(sp);
             } else {
