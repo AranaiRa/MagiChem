@@ -174,6 +174,7 @@
   "item.magichem.thewsum_porcine": "Porcine Thewsum",
   "item.magichem.thewsum_piscine": "Piscine Thewsum",
   "item.magichem.travellers_compass": "Traveller's Compass",
+  "item.magichem.treasure_bomb": "Treasure Bomb",
   "item.magichem.tube_components": "Tube Components",
   "item.magichem.unbeating_heart": "Unbeating Heart",
   "item.magichem.verdigris": "Verdigris",
@@ -856,7 +857,6 @@
   "feedback.item.wisdom.death_protection": "The Elixir of Life protects you from death.",
   "feedback.warning.inventory_size_mismatch.part1": "A MagiChem ",
   "feedback.warning.inventory_size_mismatch.part2": " tried to load an inventory with a mismatched slot count (probably due to an update changing how the block works). Its saved inventory has been cleared to prevent corruption.",
-  "feedback.warning.api_bug_tier_tooltips": "Please Note: Due to a complicated API bug, all of Mana and Artifice's \"Requires Tier X\" tooltips will display incorrect values While MagiChem is installed. Apologies for the inconvenience.",
 
   "tooltip.magichem.sign": "Bears the sign",
   "tooltip.magichem.admixture_general": "A distilled alchemical concoction.",
@@ -1109,6 +1109,7 @@
   "tooltip.magichem.salt_of_bone": "A bright, grainy substance made by vitriolating bonemeal in acid.",
   "tooltip.magichem.salt_of_soot": "A dark, grainy substance made by vitriolating charcoal in acid.",
   "tooltip.magichem.sonic_bomb": "When thrown, creates magical resonance that harvests crystal and budding crystal blocks.",
+  "tooltip.magichem.treasure_bomb": "When thrown, creates a magical blast that breaks blocks at a high level of Fortune and hurts mobs at a high level of Looting.",
   "tooltip.magichem.sublimation_in_progress.line1": "An interrupted Sublimation. Re-insert into the Alchemical Nexus to resume crafting.",
   "tooltip.magichem.sublimation_in_progress.line2": "Will become: ",
   "tooltip.magichem.sublime_components.ext": "This set of components has been alchemically treated for specialized use.",

@@ -252,6 +252,10 @@ public class ItemRegistry {
             () -> new SonicBombItem(new Item.Properties().stacksTo(4))
     );
 
+    public static final RegistryObject<TreasureBombItem> TREASURE_BOMB = ITEMS.register("treasure_bomb",
+            () -> new TreasureBombItem(new Item.Properties().stacksTo(4))
+    );
+
     public static final RegistryObject<ThunderstoneItem> THUNDERSTONE = ITEMS.register("thunderstone",
             () -> new ThunderstoneItem(new Item.Properties().fireResistant())
     );

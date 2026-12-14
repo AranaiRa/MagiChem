@@ -1,7 +1,7 @@
 {
   "type": "magichem:distillation_fabrication",
-  "wisdom": 4,
-  "categories": 1,
+  "wisdom": 3,
+  "categories": 3,
   "output_rate": 1.0,
   "batch_size": 4,
   "object": { "item": "magichem:red_vitriol" },

@@ -23,6 +23,8 @@ public class EntitiesRegistry {
     public static final RegistryObject<EntityType<ThrownThunderstoneEntity>> THROWN_THUNDERSTONE_ENTITY;
     public static final RegistryObject<EntityType<ThrownSonicBombEntity>> THROWN_SONIC_BOMB_ENTITY;
     public static final RegistryObject<EntityType<DestructiveHarmonicsEntity>> DESTRUCTIVE_HARMONICS_ENTITY;
+    public static final RegistryObject<EntityType<ThrownTreasureBombEntity>> THROWN_TREASURE_BOMB_ENTITY;
+    public static final RegistryObject<EntityType<TreasureBombExplosionEntity>> TREASURE_BOMB_EXPLOSION_ENTITY;
     public static final RegistryObject<EntityType<GnosticOrbExecutorEntity>> GNOSTIC_ORB_EXECUTOR_ENTITY;
 
     public static void register(IEventBus eventBus) {
@@ -66,6 +68,18 @@ public class EntitiesRegistry {
                 Builder.of(DestructiveHarmonicsEntity::new, MobCategory.MISC)
                 .sized(0.2f, 0.2f)
                 .build(MagiChemMod.MODID+":destructive_harmonics")
+        );
+
+        THROWN_TREASURE_BOMB_ENTITY = ENTITY_TYPES.register("thrown_treasure_bomb", () ->
+                Builder.of(ThrownTreasureBombEntity::new, MobCategory.MISC)
+                .sized(0.1f, 0.8f)
+                .build(MagiChemMod.MODID+":thrown_treasure_bomb")
+        );
+
+        TREASURE_BOMB_EXPLOSION_ENTITY = ENTITY_TYPES.register("treasure_bomb_explosion", () ->
+                Builder.of(TreasureBombExplosionEntity::new, MobCategory.MISC)
+                .sized(0.2f, 0.2f)
+                .build(MagiChemMod.MODID+":treasure_bomb_explosion")
         );
 
         GNOSTIC_ORB_EXECUTOR_ENTITY = ENTITY_TYPES.register("gnostic_orb_executor", () ->

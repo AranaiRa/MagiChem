@@ -22,10 +22,13 @@ import com.aranaira.magichem.registry.ItemRegistry;
 import com.aranaira.magichem.registry.KeybindRegistry;
 import com.aranaira.magichem.registry.PacketRegistry;
 import com.aranaira.magichem.util.CompassTargetHelper;
+import com.aranaira.magichem.util.MnATierHelper;
 import com.mna.KeybindInit;
 import com.mna.api.capabilities.IPlayerMagic;
+import com.mna.api.capabilities.IPlayerProgression;
 import com.mna.api.config.ClientConfigValues;
 import com.mna.capabilities.playerdata.magic.PlayerMagicProvider;
+import com.mna.capabilities.playerdata.progression.PlayerProgressionProvider;
 import com.mna.tools.render.ModelUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -60,6 +63,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RecipesUpdatedEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.common.util.LazyOptional;
@@ -68,6 +72,7 @@ import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 
@@ -140,7 +145,28 @@ public class ClientEventForgeBusHandler {
                     );
                 }
             }
+            
+            //MnA tier tooltip
+            {
+                ItemStack stack = event.getItemStack();
+                ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(stack.getItem());
+                boolean hidden = stack.hasTag() && stack.getTag().contains("hideTier");
+                if (itemId != null && itemId.getNamespace().equals(MagiChemMod.MODID) && !hidden) {
+                    int tier = MnATierHelper.getTier(event.getEntity().level(), stack.getItem());
+                    if (tier > 0) {
+                        int playerTier = event.getEntity().getCapability(PlayerProgressionProvider.PROGRESSION)
+                                .map(IPlayerProgression::getTier).orElse(0);
+                        event.getToolTip().add(Component.translatable("gui.mna.item-tier", tier)
+                                .withStyle(playerTier >= tier ? ChatFormatting.GREEN : ChatFormatting.RED));
+                    }
+                }
+            }
         }
+    }
+
+    @SubscribeEvent
+    public static void onRecipesUpdated(RecipesUpdatedEvent event) {
+        MnATierHelper.clearCache();
     }
 
     @SubscribeEvent

@@ -10873,7 +10873,14 @@
             "color": "dark_purple"
           },
           {
-            "text": ".\n\nSimple Acid will not damage blocks when placed in the world."
+            "text": ".\n\nSimple Acid will not damage blocks when placed in the world.\n\nUsing Aristose on a "
+          },
+          {
+            "text": "Brimming Urn",
+            "color": "dark_purple"
+          },
+          {
+            "text": " containing water will convert the urn's contents into Simple Acid (provided you have enough Aristose in your hand)."
           }
         ]
       },
@@ -12960,6 +12967,46 @@
           },
           {
             "text": "."
+          }
+        ]
+      },
+      {
+        "type": "title",
+        "value": "Treasure Bomb",
+        "newPage": true
+      },
+      {
+        "type": "item",
+        "location": "magichem:treasure_bomb",
+        "scale": 2
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "When thrown, a "
+          },
+          {
+            "text": "Treasure Bomb",
+            "color": "dark_purple"
+          },
+          {
+            "text": " releases an avaricious explosion that destroys nearby blocks with a "
+          },
+          {
+            "text": "high level of Fortune",
+            "color": "dark_purple"
+          },
+          {
+            "text": ". Nearby mobs are heavily damaged and will drop "
+          },
+          {
+            "text": "extra loot",
+            "color": "dark_purple"
+          },
+          {
+            "text": " if killed by the bomb.\n\nTreasure Bombs do no damage to players, summoned creatures, or bosses."
           }
         ]
       }
