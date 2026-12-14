@@ -12969,6 +12969,46 @@
             "text": "."
           }
         ]
+      },
+      {
+        "type": "title",
+        "value": "Treasure Bomb",
+        "newPage": true
+      },
+      {
+        "type": "item",
+        "location": "magichem:treasure_bomb",
+        "scale": 2
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "When thrown, a "
+          },
+          {
+            "text": "Treasure Bomb",
+            "color": "dark_purple"
+          },
+          {
+            "text": " releases an avaricious explosion that destroys nearby blocks with a "
+          },
+          {
+            "text": "high level of Fortune",
+            "color": "dark_purple"
+          },
+          {
+            "text": ". Nearby mobs are heavily damaged and will drop "
+          },
+          {
+            "text": "extra loot",
+            "color": "dark_purple"
+          },
+          {
+            "text": " if killed by the bomb.\n\nTreasure Bombs do no damage to players, summoned creatures, or bosses."
+          }
+        ]
       }
     ],
     "related_recipes": [
