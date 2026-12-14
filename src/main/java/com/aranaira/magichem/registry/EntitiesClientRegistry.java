@@ -17,9 +17,13 @@ public class EntitiesClientRegistry {
         EntityRenderers.register(EntitiesRegistry.SHLORP_ENTITY.get(), ShlorpEntityRenderer::new);
         EntityRenderers.register(EntitiesRegistry.ITEM_SHLORP_ENTITY.get(), ItemShlorpEntityRenderer::new);
         EntityRenderers.register(EntitiesRegistry.SUBLIMATION_RITUAL_VFX_ENTITY.get(), SublimationRitualVFXEntityRenderer::new);
+        
         EntityRenderers.register(EntitiesRegistry.THROWN_SONIC_BOMB_ENTITY.get(), ThrownItemRenderer::new);
+        EntityRenderers.register(EntitiesRegistry.THROWN_TREASURE_BOMB_ENTITY.get(), ThrownItemRenderer::new);
         EntityRenderers.register(EntitiesRegistry.THROWN_THUNDERSTONE_ENTITY.get(), ThrownItemRenderer::new);
-        EntityRenderers.register(EntitiesRegistry.DESTRUCTIVE_HARMONICS_ENTITY.get(), DestructiveHarmonicsEntityRenderer::new);
-        EntityRenderers.register(EntitiesRegistry.GNOSTIC_ORB_EXECUTOR_ENTITY.get(), GnosticOrbExecutorEntityRenderer::new);
+
+        EntityRenderers.register(EntitiesRegistry.DESTRUCTIVE_HARMONICS_ENTITY.get(), EmptyEntityRenderer::new);
+        EntityRenderers.register(EntitiesRegistry.TREASURE_BOMB_EXPLOSION_ENTITY.get(), EmptyEntityRenderer::new);
+        EntityRenderers.register(EntitiesRegistry.GNOSTIC_ORB_EXECUTOR_ENTITY.get(), EmptyEntityRenderer::new);
     }
 }
