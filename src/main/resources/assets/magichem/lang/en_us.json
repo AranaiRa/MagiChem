@@ -1637,6 +1637,7 @@
 
   "hud.magichem.coloring_cauldron.current_item.processing": "Coloring ",
   "hud.magichem.coloring_cauldron.current_item.waiting": " Complete",
+  "hud.magichem.coloring_cauldron.current_item.resisting": " resists these colors",
   "hud.magichem.coloring_cauldron.dye_list": "Possible Colors",
   "hud.magichem.coloring_cauldron.dye_list.additive": "Additive",
   "hud.magichem.coloring_cauldron.dye_list.subtractive": "Subtractive",

@@ -14,28 +14,23 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -58,52 +53,30 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
     private ItemStack containedItem = ItemStack.EMPTY;
     private ColorationRecipe recipe = null;
     private static final Random r = new Random();
-    private DyeColor lastSuccessfulCraft = null;
+    private static final int EVENT_CRAFT_COMPLETE = 1;
 
     private LazyOptional<IItemHandler> lazyInsertionItemHandler = LazyOptional.empty();
     private LazyOptional<IItemHandler> lazyExtractionItemHandler = LazyOptional.empty();
-    private final ItemStackHandler insertionItemHandler = new ItemStackHandler(1) {
+    //Top face. Slot 0 takes the item to color. Slot 1 takes dye, and always looks empty because
+    //hoppers won't insert into a slot that already holds a different item.
+    private final ItemStackHandler insertionItemHandler = new ItemStackHandler(2) {
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-            if(containedItem.isEmpty()) {
-                final ArrayList<Item> allRecipeInputItems = ColorationRecipe.getAllRecipeInputItems(level);
-                return allRecipeInputItems.contains(stack.getItem());
-            }
-            return false;
+            boolean isDye = stack.getItem() instanceof DyeItem;
+            return isDye == (slot == 1) && canInsertItemStack(stack);
         }
 
         @Override
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-            if(stack.getItem() instanceof DyeItem) {
-                if(insertItemStack(new ItemStack(stack.getItem(), 1))) {
-                    stack.shrink(1);
-                    return stack;
-                }
-            }
-
-            if(containedItem.isEmpty()) {
-                final ArrayList<Item> allRecipeInputItems = ColorationRecipe.getAllRecipeInputItems(level);
-                if(!allRecipeInputItems.contains(stack.getItem())) return stack;
-
-                if(!simulate) {
-                    final ColorationRecipe recipeQuery = ColorationRecipe.getFilteredColorationRecipe(getLevel(), stack, false);
-                    if (recipeQuery != null) {
-                        containedItem = stack.copy();
-                        containedItem.setCount(1);
-                        recipe = recipeQuery;
-                        if(bitpackedColors != 0)
-                            progress = getOperationTicks();
-                        syncAndSave();
-                    }
-                    stack.shrink(1);
-                }
-                return stack.getCount() > 1 ? new ItemStack(stack.getItem(), stack.getCount()-1) : ItemStack.EMPTY;
-            }
-            return stack;
+            if(!isItemValid(slot, stack)) return stack;
+            if(!simulate) insertItemStack(stack);
+            return stack.copyWithCount(stack.getCount() - 1);
         }
 
         @Override
         public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if(slot == 1) return ItemStack.EMPTY;
+
             ItemStack out = containedItem;
             if(!simulate) {
                 containedItem = ItemStack.EMPTY;
@@ -116,7 +89,7 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
 
         @Override
         public @NotNull ItemStack getStackInSlot(int slot) {
-            return containedItem;
+            return slot == 0 ? containedItem : ItemStack.EMPTY;
         }
 
         @Override
@@ -185,13 +158,26 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
         return super.getCapability(cap, side);
     }
 
+
+    /** Whether insertItemStack would accept this stack. Changes nothing, so pipes and hoppers can ask first. */
+    public boolean canInsertItemStack(ItemStack pStack) {
+        if(pStack.getItem() instanceof DyeItem) {
+            int bitpackID = getBitpackIDFromColor(DyeColor.getColor(pStack));
+            if(getBlockState().getValue(LIT))
+                return (bitpackedColors & bitpackID) == 0 && getTotalColors() < 15;
+            return bitpackedColors == 0 || bitpackedColors == ~bitpackID;
+        }
+        return containedItem.isEmpty() && ColorationRecipe.getFilteredColorationRecipe(getLevel(), pStack, false) != null;
+    }
+
     public boolean insertItemStack(ItemStack pStack) {
         if(pStack.getItem() instanceof DyeItem) {
             if(getBlockState().getValue(LIT)) {
                 int bitpackID = getBitpackIDFromColor(DyeColor.getColor(pStack));
                 if ((bitpackedColors & bitpackID) == 0 && getTotalColors() < 15) {
+                    float remaining = getRemainingFraction();
                     bitpackedColors = bitpackedColors | bitpackID;
-                    progress = getOperationTicks();
+                    progress = Math.round(getOperationTicks() * remaining);
                     operationsRemaining += ServerConfig.coloringCauldronNegativeCharges;
                     syncAndSave();
                     return true;
@@ -200,7 +186,6 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
             } else {
                 int bitpackID = ~getBitpackIDFromColor(DyeColor.getColor(pStack));
                 if (bitpackedColors == bitpackID) {
-                    progress = getOperationTicks();
                     operationsRemaining += ServerConfig.coloringCauldronPositiveCharges;
                     syncAndSave();
                     return true;
@@ -278,6 +263,12 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
         return (float)(getOperationTicks() - progress) / (float)getOperationTicks();
     }
 
+    /** How much of the current item's coloring is left: 1 if it hasn't started, down to 0. */
+    private float getRemainingFraction() {
+        if(!hasColors() || containedItem.isEmpty() || readyToCollect) return 1;
+        return 1 - getProgressPercent();
+    }
+
     public void syncAndSave() {
         this.setChanged();
         this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
@@ -310,15 +301,12 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag nbt) {
         super.load(nbt);
-        Item query = ForgeRegistries.ITEMS.getValue(new ResourceLocation(nbt.getCompound("inventory").getString("id")));
-        if(query != null)
-            containedItem = new ItemStack(query);
-        else
-            containedItem = ItemStack.EMPTY;
+        containedItem = ItemStack.of(nbt.getCompound("inventory"));
         progress = nbt.getInt("craftingProgress");
         bitpackedColors = nbt.getInt("bitpackedColors");
         operationsRemaining = nbt.getInt("operationsRemaining");
         readyToCollect = nbt.getBoolean("readyToCollect");
+        recipe = null;
     }
 
     @Override
@@ -364,15 +352,15 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
 
     public static <E extends BlockEntity> void tick(Level pLevel, BlockPos pPos, BlockState pBlockState, ColoringCauldronBlockEntity pBlockEntity) {
         if(pBlockEntity.bitpackedColors != 0) {
-            if(pLevel.isClientSide() && pBlockEntity.recipe == null && !pBlockEntity.containedItem.isEmpty()) {
+            if(pBlockEntity.recipe == null && !pBlockEntity.readyToCollect && !pBlockEntity.containedItem.isEmpty()) {
                 pBlockEntity.recipe = ColorationRecipe.getFilteredColorationRecipe(pLevel, pBlockEntity.containedItem, false);
             }
 
             boolean sync = false;
-            if(pBlockEntity.recipe != null && !pBlockEntity.readyToCollect) {
+            if(pBlockEntity.recipe != null && !pBlockEntity.readyToCollect && pBlockEntity.hasValidColor()) {
                 pBlockEntity.progress--;
 
-                if (pBlockEntity.progress <= 0) {
+                if (!pLevel.isClientSide() && pBlockEntity.progress <= 0) {
                     pBlockEntity.operationsRemaining--;
                     pBlockEntity.readyToCollect = true;
 
@@ -382,10 +370,9 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
                     ItemStack result = ColorationNbtHelper.createResult(
                             pBlockEntity.recipe, pBlockEntity.containedItem, color);
                     pBlockEntity.containedItem = result == null ? target.copy() : result;
-                    pBlockEntity.lastSuccessfulCraft = color;
 
                     pBlockEntity.recipe = null;
-                    if(pLevel.isClientSide()) generateCompletionParticles(pBlockEntity, pBlockEntity.lastSuccessfulCraft);
+                    pLevel.blockEvent(pPos, pBlockState.getBlock(), EVENT_CRAFT_COMPLETE, color.getId());
                     sync = true;
                 }
             }
@@ -399,6 +386,15 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
             if(!pLevel.isClientSide() && sync)
                 pBlockEntity.syncAndSave();
         }
+    }
+
+    @Override
+    public boolean triggerEvent(int pId, int pType) {
+        if(pId == EVENT_CRAFT_COMPLETE) {
+            if(level.isClientSide()) generateCompletionParticles(this, DyeColor.byId(pType));
+            return true;
+        }
+        return super.triggerEvent(pId, pType);
     }
 
     public static void generateCompletionParticles(ColoringCauldronBlockEntity pBlockEntity, DyeColor pColor) {
@@ -482,6 +478,15 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
         return colorOptions.get(index);
     }
 
+    /** Whether the dyes inside allow at least one color that the current recipe has an output for. */
+    public boolean hasValidColor() {
+        if(recipe == null) return false;
+        for(DyeColor color : recipe.getResultsAsMap(false).keySet()) {
+            if((bitpackedColors & getBitpackIDFromColor(color)) == 0) return true;
+        }
+        return false;
+    }
+
     @NotNull
     public ArrayList<DyeColor> getColorsFromInverseBitpack() {
         ArrayList<DyeColor> colorOptions = new ArrayList<>();
@@ -540,6 +545,8 @@ public class ColoringCauldronBlockEntity extends BlockEntity {
             output.add(itemName + Component.translatable("hud.magichem.coloring_cauldron.current_item.waiting").getString());
         else if(containedItem.isEmpty())
             output.add(" ");
+        else if(hasColors() && recipe != null && !hasValidColor())
+            output.add(ChatFormatting.RED + itemName + Component.translatable("hud.magichem.coloring_cauldron.current_item.resisting").getString());
         else
             output.add(Component.translatable("hud.magichem.coloring_cauldron.current_item.processing").getString() + itemName);
 
