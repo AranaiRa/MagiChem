@@ -29,6 +29,9 @@ import com.mna.api.capabilities.IPlayerProgression;
 import com.mna.api.config.ClientConfigValues;
 import com.mna.capabilities.playerdata.magic.PlayerMagicProvider;
 import com.mna.capabilities.playerdata.progression.PlayerProgressionProvider;
+import com.mna.config.ClientConfigProvider;
+import com.mna.gui.hud.HudElementLayout;
+import com.mna.gui.hud.HudLayouts;
 import com.mna.tools.render.ModelUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -195,18 +198,20 @@ public class ClientEventForgeBusHandler {
         //handle GUI element that displays whether Wisdom is active
         if(playerMagicCap != null && playerWisdomCap != null){
             if(!playerWisdomCap.getIsDisabled() && playerMagicCap.isMagicUnlocked()) {
-                Pair<Integer, Integer> coords = getHudCoordinates(event.getWindow().getGuiScaledWidth(), event.getWindow().getGuiScaledHeight());
-                int x = coords.getFirst();
-                int y = coords.getSecond();
+                int width = event.getWindow().getGuiScaledWidth();
+                int height = event.getWindow().getGuiScaledHeight();
 
                 if(playerCuriosCap.getStacksHandler("wisdom").isPresent()) {
                     if(!playerCuriosCap.getStacksHandler("wisdom").get().getStacks().getStackInSlot(0).isEmpty()) {
-                        if (ClientConfigValues.HudPosition == ClientConfigValues.HudPos.BottomLeft ||
-                                ClientConfigValues.HudPosition == ClientConfigValues.HudPos.BottomCenter ||
-                                ClientConfigValues.HudPosition == ClientConfigValues.HudPos.BottomRight) {
-                            event.getGuiGraphics().blit(TEXTURE_WISDOM, x + 14, y - 22, 0, 0, 16, 16, 16, 16);
-                        } else {
-                            event.getGuiGraphics().blit(TEXTURE_WISDOM, x + 14, y + 38, 0, 0, 16, 16, 16, 16);
+                        final HudElementLayout manaBar = HudLayouts.get("mana_hud");
+                        if(manaBar != null) {
+                            int xPos = manaBar.hAnchor == HudElementLayout.Anchor.START ?
+                                    manaBar.hOffset - 1 :
+                                    manaBar.hAnchor == HudElementLayout.Anchor.END ? width - manaBar.hOffset - 175 : width / 2 + manaBar.hOffset - 88;
+                            int yPos = manaBar.vAnchor == HudElementLayout.Anchor.START ?
+                                    manaBar.vOffset + 33 :
+                                    manaBar.vAnchor == HudElementLayout.Anchor.END ? height - manaBar.vOffset - 55 : height / 2 + manaBar.vOffset + 18;
+                            event.getGuiGraphics().blit(TEXTURE_WISDOM, xPos, yPos, 0, 0, 16, 16, 16, 16);
                         }
                     }
                 }
@@ -506,31 +511,6 @@ public class ClientEventForgeBusHandler {
                     gui.drawString(font, CommonEventHelper.getTimeOfDayComponent(time), x + 4, y + 4, 0x888888, true);
                 }
             }
-        }
-    }
-
-    //copied from MnA so that I can add my element to the magic HUD
-    private static Pair<Integer, Integer> getHudCoordinates(int screenWidth, int screenHeight) {
-        int UIWidth = 170;
-        int UIHeight = 35;
-        switch(ClientConfigValues.HudPosition) {
-            case BottomCenter:
-                return new Pair(screenWidth / 2 - UIWidth / 2, screenHeight - UIHeight - 45);
-            case BottomLeft:
-                return new Pair(10, screenHeight - UIHeight);
-            case BottomRight:
-                return new Pair(screenWidth - UIWidth, screenHeight - UIHeight);
-            case MiddleLeft:
-                return new Pair(-10, screenHeight / 2 - UIHeight / 2);
-            case MiddleRight:
-                return new Pair(screenWidth - UIWidth, screenHeight / 2 - UIHeight / 2);
-            case TopCenter:
-                return new Pair(screenWidth / 2 - UIWidth / 2, 1);
-            case TopRight:
-                return new Pair(screenWidth - UIWidth, 1);
-            case TopLeft:
-            default:
-                return new Pair(-10, 1);
         }
     }
 
