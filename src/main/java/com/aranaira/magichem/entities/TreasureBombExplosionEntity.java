@@ -1,6 +1,7 @@
 package com.aranaira.magichem.entities;
 
 import com.aranaira.magichem.MagiChemMod;
+import com.aranaira.magichem.data.MagiChemDamageTypes;
 import com.mna.api.capabilities.IPlayerProgression;
 import com.mna.api.entities.DamageHelper;
 import com.mna.api.particles.MAParticleType;
@@ -225,12 +226,15 @@ public class TreasureBombExplosionEntity extends Entity implements IEntityAdditi
             if(!(e instanceof Player)) {
                 boolean isSummon = SummonUtils.isSummon(e);
                 boolean isBoss = e.getType().is(Tags.EntityTypes.BOSSES);
+                DamageSource ds = DamageHelper.createSourcedType(MagiChemDamageTypes.TREASURE_BOMB, level().registryAccess(), initiatingPlayerResolved);
+                int baseLoops = (3+pTier)*2;
 
                 if(!isSummon && !isBoss) {
-                    DamageSource ds = DamageHelper.createSourcedType(DamageTypes.MAGIC, level().registryAccess(), initiatingPlayerResolved);
-                    e.hurt(ds, 40);
+                    float playerLootingLevel = net.minecraftforge.common.ForgeHooks.getLootingLevel(e, initiatingPlayerResolved, ds);
+                    int loops = Math.round(baseLoops * (1f / Math.min(4f, playerLootingLevel + 1f)));
+                    e.hurt(ds, 70);
                     if(e.isDeadOrDying()) {
-                        for(int i=0; i<(3+pTier)*2; i++) {
+                        for(int i=0; i<loops; i++) {
                             e.dropFromLootTable(ds, true);
                         }
                         e.dropCustomDeathLoot(ds, 3 + pTier, true);

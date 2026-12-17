@@ -12,6 +12,7 @@ import com.aranaira.magichem.block.entity.*;
 import com.aranaira.magichem.block.entity.routers.*;
 import com.aranaira.magichem.capabilities.grime.GrimeProvider;
 import com.aranaira.magichem.capabilities.grime.IGrimeCapability;
+import com.aranaira.magichem.data.MagiChemDamageTypes;
 import com.aranaira.magichem.events.compat.FarmersDelightEventHelper;
 import com.aranaira.magichem.events.compat.HexereiEventHelper;
 import com.aranaira.magichem.foundation.*;
@@ -430,6 +431,13 @@ public class CommonEventHandler {
                                 cardinalIntercardinalPair.getSecond()
                         ));
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDrops(LivingDropsEvent event) {
+        if(event.getSource().typeHolder().is(MagiChemDamageTypes.TREASURE_BOMB)) {
+            event.getLootingLevel();
         }
     }
 
