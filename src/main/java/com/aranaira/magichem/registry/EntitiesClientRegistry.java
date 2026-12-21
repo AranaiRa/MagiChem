@@ -21,6 +21,7 @@ public class EntitiesClientRegistry {
         EntityRenderers.register(EntitiesRegistry.THROWN_SONIC_BOMB_ENTITY.get(), ThrownItemRenderer::new);
         EntityRenderers.register(EntitiesRegistry.THROWN_TREASURE_BOMB_ENTITY.get(), ThrownItemRenderer::new);
         EntityRenderers.register(EntitiesRegistry.THROWN_THUNDERSTONE_ENTITY.get(), ThrownItemRenderer::new);
+        EntityRenderers.register(EntitiesRegistry.THROWN_ACID_FLASK_ENTITY.get(), ThrownItemRenderer::new);
 
         EntityRenderers.register(EntitiesRegistry.DESTRUCTIVE_HARMONICS_ENTITY.get(), EmptyEntityRenderer::new);
         EntityRenderers.register(EntitiesRegistry.TREASURE_BOMB_EXPLOSION_ENTITY.get(), EmptyEntityRenderer::new);

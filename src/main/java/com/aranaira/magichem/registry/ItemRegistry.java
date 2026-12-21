@@ -220,6 +220,22 @@ public class ItemRegistry {
             () -> new DrinkableItem(new Item.Properties())
     );
 
+    public static final RegistryObject<AcidFlaskItem> ACID_FLASK_SIMPLE = ITEMS.register("acid_flask_simple",
+            () -> new AcidFlaskItem(new Item.Properties(), 1)
+    );
+
+    public static final RegistryObject<AcidFlaskItem> ACID_FLASK_FORTIS = ITEMS.register("acid_flask_fortis",
+            () -> new AcidFlaskItem(new Item.Properties(), 2)
+    );
+
+    public static final RegistryObject<AcidFlaskItem> ACID_FLASK_REGIA = ITEMS.register("acid_flask_regia",
+            () -> new AcidFlaskItem(new Item.Properties(), 3)
+    );
+
+    public static final RegistryObject<AcidFlaskItem> ACID_FLASK_VITRIOL = ITEMS.register("acid_flask_vitriol",
+            () -> new AcidFlaskItem(new Item.Properties(), 4)
+    );
+
     public static final RegistryObject<HarmoniscopeItem> HARMONISCOPE = ITEMS.register("harmoniscope",
             () -> new HarmoniscopeItem(new Item.Properties().stacksTo(1))
     );

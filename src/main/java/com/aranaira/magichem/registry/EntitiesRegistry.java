@@ -25,6 +25,7 @@ public class EntitiesRegistry {
     public static final RegistryObject<EntityType<DestructiveHarmonicsEntity>> DESTRUCTIVE_HARMONICS_ENTITY;
     public static final RegistryObject<EntityType<ThrownTreasureBombEntity>> THROWN_TREASURE_BOMB_ENTITY;
     public static final RegistryObject<EntityType<TreasureBombExplosionEntity>> TREASURE_BOMB_EXPLOSION_ENTITY;
+    public static final RegistryObject<EntityType<ThrownAcidFlaskEntity>> THROWN_ACID_FLASK_ENTITY;
     public static final RegistryObject<EntityType<GnosticOrbExecutorEntity>> GNOSTIC_ORB_EXECUTOR_ENTITY;
 
     public static void register(IEventBus eventBus) {
@@ -80,6 +81,12 @@ public class EntitiesRegistry {
                 Builder.of(TreasureBombExplosionEntity::new, MobCategory.MISC)
                 .sized(0.2f, 0.2f)
                 .build(MagiChemMod.MODID+":treasure_bomb_explosion")
+        );
+
+        THROWN_ACID_FLASK_ENTITY = ENTITY_TYPES.register("thrown_acid_flask", () ->
+                Builder.of(ThrownAcidFlaskEntity::new, MobCategory.MISC)
+                        .sized(0.1f, 0.8f)
+                        .build(MagiChemMod.MODID+":thrown_acid_flask")
         );
 
         GNOSTIC_ORB_EXECUTOR_ENTITY = ENTITY_TYPES.register("gnostic_orb_executor", () ->
