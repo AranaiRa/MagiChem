@@ -123,7 +123,6 @@ public class TreasureBombExplosionEntity extends Entity implements IEntityAdditi
         //particles
         if(level().isClientSide()) {
             Vector3 center = new Vector3(targetPos.getX(), targetPos.getY(), targetPos.getZ());
-            int ts = (level().getDayTime() < 12000 || level().getDayTime() > 23000) ? 3 : 1;
 
             for (int i = 0; i < 70; i++) {
                 double x = (r.nextDouble() - 0.5) * 4;

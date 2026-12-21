@@ -138,6 +138,11 @@ public class PacketRegistry {
                 ParticleSpawnAnointingS2CPacket::new,
                 ParticleSpawnAnointingS2CPacket::handle);
 
+        MagiChemMod.CHANNEL.registerMessage(ID(), ParticleSpawnAcidFlaskS2CPacket.class,
+                ParticleSpawnAcidFlaskS2CPacket::toBytes,
+                ParticleSpawnAcidFlaskS2CPacket::new,
+                ParticleSpawnAcidFlaskS2CPacket::handle);
+
         MagiChemMod.CHANNEL.registerMessage(ID(), AdvancementQueryS2CPacket.class,
                 AdvancementQueryS2CPacket::toBytes,
                 AdvancementQueryS2CPacket::new,

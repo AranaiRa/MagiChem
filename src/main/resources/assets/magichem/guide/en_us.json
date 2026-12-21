@@ -11090,6 +11090,74 @@
       }
     ]
   },
+  "Acid Flasks": {
+    "index": "0",
+    "category": "magichem_wonders",
+    "sections": [
+      {
+        "type": "title",
+        "value": "Acid Flasks"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "Acid Flasks",
+            "color": "dark_purple"
+          },
+          {
+            "text": " are throwing weapons that shatter, "
+          },
+          {
+            "text": "dousing foes in acid",
+            "color": "dark_purple"
+          },
+          {
+            "text": " if they are unfortunate enough to be within "
+          },
+          {
+            "text": "2 blocks",
+            "color": "dark_purple"
+          },
+          {
+            "text": " of the impact point.\n\nYou cannot injure yourself with an Acid Flask.\n\nAcid Flasks can be crafted or found in chests within "
+          },
+          {
+            "text": "magical structures",
+            "color": "dark_purple"
+          },
+          {
+            "text": ", "
+          },
+          {
+            "text": "simple dungeons",
+            "color": "dark_purple"
+          },
+          {
+            "text": ", and "
+          },
+          {
+            "text": "Pillager outposts",
+            "color": "dark_purple"
+          },
+          {
+            "text": "."
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "crafting",
+        "location": "magichem:shapeless/acid_flask_simple"
+      },
+      {
+        "type": "crafting",
+        "location": "magichem:shapeless/acid_flask_simple_reverse"
+      }
+    ]
+  },
   "Aqua Vitae": {
     "index": "0",
     "category": "magichem_wonders",
