@@ -5,7 +5,6 @@ import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -28,7 +27,7 @@ import java.util.List;
 /**
  * This recipe type is used by the Ritual of the Balanced Scales.
  */
-public class SublimationRitualRecipe implements Recipe<SimpleContainer>, IMARecipe {
+public class SublimationRitualRecipe implements Recipe<SimpleContainer> {
     private final ResourceLocation id;
     private final ItemStack alchemyObject;
     private final ItemStack componentMateriaOne, componentMateriaTwo;
@@ -130,22 +129,18 @@ public class SublimationRitualRecipe implements Recipe<SimpleContainer>, IMAReci
         return allPossibleOutputs;
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
 
-    @Override
     public ItemStack getResultItem() {
         return alchemyObject;
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         return alchemyObject;
     }
 
-    @Override
     public int getTier() {
         return 1;
     }

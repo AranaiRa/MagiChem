@@ -6,7 +6,6 @@ import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
@@ -19,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.fluids.FluidStack;
@@ -32,7 +30,7 @@ import java.util.List;
 /**
  * This recipe type is used by both the Circle of Fabrication in a straightforward manner and the Alembic/Distillery in reverse.
  */
-public class FluidDistillationFabricationRecipe implements Recipe<SimpleContainer>, IMARecipe {
+public class FluidDistillationFabricationRecipe implements Recipe<SimpleContainer> {
     private final ResourceLocation id;
     private final FluidStack alchemyFluid;
     private final ItemStack bucket;
@@ -213,22 +211,18 @@ public class FluidDistillationFabricationRecipe implements Recipe<SimpleContaine
         return out;
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
 
-    @Override
     public ItemStack getResultItem() {
         return bucket;
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         return bucket;
     }
 
-    @Override
     public int getTier() {
         return Math.min(5, wisdom + 1);
     }

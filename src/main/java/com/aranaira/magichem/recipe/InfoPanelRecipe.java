@@ -1,12 +1,7 @@
 package com.aranaira.magichem.recipe;
 
 import com.aranaira.magichem.MagiChemMod;
-import com.aranaira.magichem.foundation.Triplet;
-import com.aranaira.magichem.item.MateriaItem;
-import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -22,13 +17,11 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.List;
 
 /**
  * This recipe type isn't used to craft anything, it's just an intermediary for information panels when you look up items that don't have a traditional recipe in JEI.
  */
-public class InfoPanelRecipe implements Recipe<SimpleContainer>, IMARecipe {
+public class InfoPanelRecipe implements Recipe<SimpleContainer> {
     private final ResourceLocation id;
     private final ItemStack item;
     private final String info;
@@ -94,22 +87,18 @@ public class InfoPanelRecipe implements Recipe<SimpleContainer>, IMARecipe {
         return Type.INSTANCE;
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
 
-    @Override
     public ItemStack getResultItem() {
         return item;
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         return item;
     }
 
-    @Override
     public int getTier() {
         return 1;
     }

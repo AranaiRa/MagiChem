@@ -14,8 +14,9 @@
         "crafting_time_multiplier": 1.0,
         "valid_on_cauldron": true,
         "valid_on_variegator": true,
+        "preserve_nbt": true,
         "colorless_default": {
-          "item": "supplementaries:trapped_present_white"
+          "item": "supplementaries:trapped_present"
         },
         "outputs": [
           {

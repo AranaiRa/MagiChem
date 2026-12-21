@@ -4,7 +4,6 @@ import com.aranaira.magichem.MagiChemMod;
 import com.aranaira.magichem.foundation.enums.LuminType;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class IlluminationRecipe implements Recipe<SimpleContainer>, IMARecipe, NbtPreservingRecipe {
+public class IlluminationRecipe implements Recipe<SimpleContainer>, NbtPreservingRecipe {
     private final ResourceLocation id;
     private final ItemStack inputItem, resultItem;
     private final LuminType luminType;
@@ -63,7 +62,6 @@ public class IlluminationRecipe implements Recipe<SimpleContainer>, IMARecipe, N
         return nbtSource;
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
@@ -72,12 +70,10 @@ public class IlluminationRecipe implements Recipe<SimpleContainer>, IMARecipe, N
         return resultItem;
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         return resultItem;
     }
 
-    @Override
     public int getTier() {
         return 3;
     }

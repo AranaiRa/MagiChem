@@ -4,7 +4,6 @@ import com.aranaira.magichem.MagiChemMod;
 import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,7 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.List;
 
-public class AnointingRecipe implements Recipe<SimpleContainer>, IMARecipe {
+public class AnointingRecipe implements Recipe<SimpleContainer> {
     private final ResourceLocation id;
     private final MateriaItem materia;
     private final float chance;
@@ -111,22 +110,18 @@ public class AnointingRecipe implements Recipe<SimpleContainer>, IMARecipe {
         return level.getRecipeManager().getAllRecipesFor(Type.INSTANCE);
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
 
-    @Override
     public ItemStack getResultItem() {
         return new ItemStack(result);
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         return new ItemStack(result);
     }
 
-    @Override
     public int getTier() {
         return 1;
     }
