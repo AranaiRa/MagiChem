@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:glass_bottle" },
+    { "item": "magichem:aqua_fortis_bucket" },
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:glass_bottle" },
+    { "item": "minecraft:glass_bottle" }
+  ],
+  "result": {
+    "item": "magichem:acid_flask_fortis",
+    "count": 8
+  }
+}

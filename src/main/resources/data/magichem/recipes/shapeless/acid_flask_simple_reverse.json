@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "minecraft:bucket" },
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "magichem:acid_flask_simple" },
+    { "item": "magichem:acid_flask_simple" }
+  ],
+  "result": {
+    "item": "magichem:simple_acid_bucket"
+  }
+}

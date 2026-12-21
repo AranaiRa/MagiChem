@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "minecraft:bucket" },
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "magichem:acid_flask_fortis" },
+    { "item": "magichem:acid_flask_fortis" }
+  ],
+  "result": {
+    "item": "magichem:aqua_fortis_bucket"
+  }
+}

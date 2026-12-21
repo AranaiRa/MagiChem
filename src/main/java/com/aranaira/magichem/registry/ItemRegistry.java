@@ -221,19 +221,19 @@ public class ItemRegistry {
     );
 
     public static final RegistryObject<AcidFlaskItem> ACID_FLASK_SIMPLE = ITEMS.register("acid_flask_simple",
-            () -> new AcidFlaskItem(new Item.Properties(), 1)
+            () -> new AcidFlaskItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE), 1)
     );
 
     public static final RegistryObject<AcidFlaskItem> ACID_FLASK_FORTIS = ITEMS.register("acid_flask_fortis",
-            () -> new AcidFlaskItem(new Item.Properties(), 2)
+            () -> new AcidFlaskItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE), 2)
     );
 
     public static final RegistryObject<AcidFlaskItem> ACID_FLASK_REGIA = ITEMS.register("acid_flask_regia",
-            () -> new AcidFlaskItem(new Item.Properties(), 3)
+            () -> new AcidFlaskItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE), 3)
     );
 
     public static final RegistryObject<AcidFlaskItem> ACID_FLASK_VITRIOL = ITEMS.register("acid_flask_vitriol",
-            () -> new AcidFlaskItem(new Item.Properties(), 4)
+            () -> new AcidFlaskItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE), 4)
     );
 
     public static final RegistryObject<HarmoniscopeItem> HARMONISCOPE = ITEMS.register("harmoniscope",

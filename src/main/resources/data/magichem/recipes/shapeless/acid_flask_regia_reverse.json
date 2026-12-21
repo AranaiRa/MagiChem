@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "minecraft:bucket" },
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "magichem:acid_flask_regia" },
+    { "item": "magichem:acid_flask_regia" }
+  ],
+  "result": {
+    "item": "magichem:aqua_regia_bucket"
+  }
+}
