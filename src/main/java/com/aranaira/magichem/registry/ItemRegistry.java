@@ -236,6 +236,10 @@ public class ItemRegistry {
             () -> new AcidFlaskItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE), 4)
     );
 
+    public static final RegistryObject<AcidFlaskItem> ACID_FLASK_AZOTH = ITEMS.register("acid_flask_azoth",
+            () -> new AcidFlaskItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE), 5)
+    );
+
     public static final RegistryObject<HarmoniscopeItem> HARMONISCOPE = ITEMS.register("harmoniscope",
             () -> new HarmoniscopeItem(new Item.Properties().stacksTo(1))
     );

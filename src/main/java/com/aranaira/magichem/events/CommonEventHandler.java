@@ -15,6 +15,7 @@ import com.aranaira.magichem.capabilities.grime.IGrimeCapability;
 import com.aranaira.magichem.data.MagiChemDamageTypes;
 import com.aranaira.magichem.events.compat.FarmersDelightEventHelper;
 import com.aranaira.magichem.events.compat.HexereiEventHelper;
+import com.aranaira.magichem.fluid.AcidFluidType;
 import com.aranaira.magichem.foundation.*;
 import com.aranaira.magichem.foundation.enums.*;
 import com.aranaira.magichem.interop.OccultismCompat;
@@ -130,6 +131,7 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
@@ -269,9 +271,9 @@ public class CommonEventHandler {
                             IFluidHandlerItem itemCapResolved = itemCap.resolve().get();
 
                             if(itemCapResolved.getFluidInTank(0).getFluid() == FluidRegistry.ACADEMIC_SLURRY.get()) {
-                                FluidStack maxTransfer = itemCapResolved.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-                                int actualTransfer = targetEntity.fill(maxTransfer, IFluidHandler.FluidAction.EXECUTE);
-                                itemCapResolved.drain(actualTransfer, IFluidHandler.FluidAction.EXECUTE);
+                                FluidStack maxTransfer = itemCapResolved.drain(Integer.MAX_VALUE, FluidAction.SIMULATE);
+                                int actualTransfer = targetEntity.fill(maxTransfer, FluidAction.EXECUTE);
+                                itemCapResolved.drain(actualTransfer, FluidAction.EXECUTE);
                             }
                         }
                     }
@@ -366,6 +368,33 @@ public class CommonEventHandler {
         }
         else if(stack.is(TAG_MINECRAFT_AXES) || stack.getItem() == ItemInit.BOUND_AXE.get()) {
             InteropUtil.tryGenerateVerdigris(event.getLevel(), event.getPos(), event.getHitVec());
+        }
+        else if(stack.getItem() == Items.GLASS_BOTTLE && target != null) {
+            MutableBoolean execute = new MutableBoolean(false);
+            MutableInt acidStrength = new MutableInt(0);
+            target.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(cap -> {
+                final FluidStack fluidInTank = cap.getFluidInTank(0);
+                if(!fluidInTank.isEmpty() && fluidInTank.getFluid().getFluidType() instanceof AcidFluidType fluidType) {
+                    final FluidStack fluidQuery = cap.drain(125, FluidAction.SIMULATE);
+                    if(fluidQuery.getAmount() >= 125) {
+                        cap.drain(125, FluidAction.EXECUTE);
+                        execute.setValue(true);
+                        acidStrength.setValue(fluidType.getAcidStrength());
+                    }
+                }
+            });
+            if(execute.booleanValue()) {
+                stack.shrink(1);
+                Item acidItem = ItemRegistry.ACID_FLASK_SIMPLE.get();
+                if(acidStrength.intValue() == 2) acidItem = ItemRegistry.ACID_FLASK_FORTIS.get();
+                else if(acidStrength.intValue() == 3) acidItem = ItemRegistry.ACID_FLASK_REGIA.get();
+                else if(acidStrength.intValue() == 4) acidItem = ItemRegistry.ACID_FLASK_VITRIOL.get();
+                else if(acidStrength.intValue() == 5) acidItem = ItemRegistry.ACID_FLASK_AZOTH.get();
+                ItemEntity ie = new ItemEntity(event.getLevel(),
+                        event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+                        new ItemStack(acidItem));
+                event.getLevel().addFreshEntity(ie);
+            }
         }
         else if(modList.isLoaded("farmersdelight")) {
             FarmersDelightEventHelper.onBlockActivated(event);
