@@ -1,10 +1,8 @@
 package com.aranaira.magichem.recipe;
 
 import com.aranaira.magichem.MagiChemMod;
-import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -18,14 +16,12 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
 import java.util.List;
 
-public class ConstructStudyMaterialRecipe implements Recipe<SimpleContainer>, IMARecipe {
+public class ConstructStudyMaterialRecipe implements Recipe<SimpleContainer> {
     private final ResourceLocation id;
     private final Item item;
     private final int experience;
@@ -108,22 +104,18 @@ public class ConstructStudyMaterialRecipe implements Recipe<SimpleContainer>, IM
         return level.getRecipeManager().getAllRecipesFor(Type.INSTANCE);
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
 
-    @Override
     public ItemStack getResultItem() {
         return ItemStack.EMPTY;
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         return new ItemStack(item);
     }
 
-    @Override
     public int getTier() {
         return 1;
     }

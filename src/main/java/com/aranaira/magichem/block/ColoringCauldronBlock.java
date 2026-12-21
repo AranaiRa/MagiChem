@@ -125,7 +125,7 @@ public class ColoringCauldronBlock extends BaseEntityBlock {
     public int getAnalogOutputSignal(BlockState pState, Level pLevel, BlockPos pPos) {
         BlockEntity be = pLevel.getBlockEntity(pPos);
         if(be instanceof ColoringCauldronBlockEntity ccbe) {
-            final boolean hasColors = ccbe.getBitpackedColors() > 0;
+            final boolean hasColors = ccbe.hasColors();
             final boolean hasItem = ccbe.hasItem();
             final boolean readyToCollect = ccbe.isReadyToCollect();
 

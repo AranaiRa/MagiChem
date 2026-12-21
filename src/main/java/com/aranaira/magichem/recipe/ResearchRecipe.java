@@ -6,7 +6,6 @@ import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import com.mna.api.recipes.IMARecipe;
 import com.mna.items.ItemInit;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.NonNullList;
@@ -24,15 +23,13 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class ResearchRecipe implements Recipe<SimpleContainer>, IMARecipe {
+public class ResearchRecipe implements Recipe<SimpleContainer> {
     private final ResourceLocation id;
     private final int tier, wisdom, xp, vellum, ink;
     private final boolean usesIlluminink, isAdvancementResearch, isItemResearch, isSilverSpellResearch;
@@ -244,24 +241,20 @@ public class ResearchRecipe implements Recipe<SimpleContainer>, IMARecipe {
         return filteredRecipes;
     }
 
-    @Override
     public ResourceLocation getRegistryId() {
         return this.id;
     }
 
-    @Override
     public ItemStack getResultItem() {
         return resultItem.copy();
     }
 
-    @Override
     public ItemStack getGuiRepresentationStack() {
         if(isItemResearch) return resultItem;
         else if(isSilverSpellResearch) return resultThesis;
         return new ItemStack(Items.DIRT); //TODO: Replace with advancement dummy
     }
 
-    @Override
     public int getTier() {
         return tier;
     }
