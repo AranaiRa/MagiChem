@@ -1,0 +1,13 @@
+{
+  "type": "magichem:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "mna:structure/ma_structure_loot"
+    }
+  ],
+  "item": "magichem:acid_flask_fortis",
+  "chance": 0.06,
+  "min": 1,
+  "max": 3
+}
