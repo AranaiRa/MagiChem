@@ -581,7 +581,7 @@
     {
       "name": "quandaries",
       "color": "0922e2",
-      "depth": 4,
+      "depth": 3,
       "components": [
         { "essentia": "ender", "count": 2 },
         { "admixture": "delight", "count": 1 },
