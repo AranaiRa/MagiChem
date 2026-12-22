@@ -68,8 +68,8 @@ public class EnhancementProvider implements ICapabilitySerializable<Tag> {
         }
 
         CompoundTag charms = new CompoundTag();
-        for(int i : instance.getAllCharmSlotIndices()) {
-            charms.put("charmIn"+i, instance.getCharmTagFromSlotIndex(i));
+        for(String key : instance.getAllCharmSlotIndices()) {
+            charms.put(key, instance.getCharmTagFromSlotIndex(key));
         }
         if(charms.size() > 0)
             nbt.put("charms", charms);
@@ -106,9 +106,7 @@ public class EnhancementProvider implements ICapabilitySerializable<Tag> {
             if(ct.contains("charms")) {
                 final CompoundTag charms = ct.getCompound("charms");
                 for(String key : charms.getAllKeys()) {
-                    final int index = Integer.parseInt(key.substring(7));
-
-                    instance.setCharmTag(index, ct.getCompound(key));
+                    instance.setCharmTag(key, ct.getCompound(key));
                 }
             }
         }

@@ -38,13 +38,17 @@ public interface IEnhancementCapability {
 
     boolean hasHeart();
 
-    CompoundTag getCharmTagFromSlotIndex(int pIndex);
+    CompoundTag getCharmTagFromSlotIndex(String pHandler, int pIndex);
 
-    void setCharmTag(int pIndex, CompoundTag tag);
+    CompoundTag getCharmTagFromSlotIndex(String pPackedID);
 
-    void clearCharmTagInSlot(int pIndex);
+    void setCharmTag(String pHandler, int pIndex, CompoundTag tag);
 
-    Set<Integer> getAllCharmSlotIndices();
+    void setCharmTag(String pPackedID, CompoundTag tag);
+
+    void clearCharmTagInSlot(String pHandler, int pIndex);
+
+    Set<String> getAllCharmSlotIndices();
 
     void copyFrom(IEnhancementCapability pCapability);
 

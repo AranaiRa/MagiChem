@@ -116,6 +116,7 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
+import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 
 import java.util.*;
 
@@ -706,18 +707,6 @@ public class CommonEventHandler {
                 break;
             }
         }
-
-        if(caster.hasEffect(ETERNAL_PREPARATION.get())) {
-            if (event.getCooldown() > floor) {
-                int diff = event.getCooldown() - floor;
-                int xpCost = Math.max(1, diff / 8);
-                caster.giveExperiencePoints(-xpCost);
-                event.setCooldown(floor);
-
-                if (caster.totalExperience <= 0)
-                    caster.removeEffect(ETERNAL_PREPARATION.get());
-            }
-        }
     }
 
     @SubscribeEvent
@@ -1021,8 +1010,19 @@ public class CommonEventHandler {
         UUID_BELT = UUID.fromString("78d0603e-1e08-42e9-80b2-84b7d9ca2c83"),
         UUID_HEAD = UUID.fromString("78d0603e-1e08-42e9-80b2-84b7d9ca2c82"),
         UUID_RING = UUID.fromString("78d0603e-1e08-42e9-80b2-84b7d9ca2c81");
+    private static final ArrayList<Item> VALID_CHARMS = new ArrayList<>();
     @SubscribeEvent
     public static void onCurioChange(CurioChangeEvent event) {
+        if(VALID_CHARMS.size() == 0) {
+            VALID_CHARMS.add(ItemInit.CC_DAMAGE_MAJOR.get());
+            VALID_CHARMS.add(ItemInit.CC_DEATH_MAJOR.get());
+            VALID_CHARMS.add(ItemInit.CC_RAID_MAJOR.get());
+            VALID_CHARMS.add(ItemInit.CC_FALL_MAJOR.get());
+            VALID_CHARMS.add(ItemInit.CC_LOW_CR_MAJOR.get());
+            VALID_CHARMS.add(ItemInit.CC_LOW_HEALTH_MAJOR.get());
+            VALID_CHARMS.add(ItemInit.CC_SUFFOCATE_MAJOR.get());
+        }
+
         //Wisdom Stone
         if(event.getIdentifier().equals("wisdom")) {
             if(event.getEntity() instanceof ServerPlayer p && WisdomProvider.getCapability(p).isPresent()) {
@@ -1059,10 +1059,22 @@ public class CommonEventHandler {
         }
 
         //Bake contingencies for recall from Eternal Preparation
-        else if(event.getFrom().getItem() instanceof ContingencyCharm cc) {
+        else if(event.getFrom().getItem() instanceof ContingencyCharm cc && VALID_CHARMS.contains(cc)) {
             if(event.getEntity() instanceof Player player) {
                 player.getCapability(EnhancementProvider.ENHANCEMENT).ifPresent(eCap -> {
-                    eCap.clearCharmTagInSlot(event.getSlotIndex());
+                    if(event.getFrom().getItem() != event.getTo().getItem()) {
+                        eCap.clearCharmTagInSlot(event.getIdentifier(), event.getSlotIndex());
+                    } else if(event.getFrom().hasTag() && event.getTo().hasTag()) {
+                        CompoundTag fromTag = event.getFrom().getTag();
+                        CompoundTag toTag = event.getTo().getTag();
+                        if(fromTag.contains("spell") && toTag.contains("spell")) {
+                            if(!fromTag.get("spell").equals(toTag.get("spell"))) {
+                                eCap.setCharmTag(event.getIdentifier(), event.getSlotIndex(), toTag);
+                            }
+                        } else {
+                            eCap.clearCharmTagInSlot(event.getIdentifier(), event.getSlotIndex());
+                        }
+                    }
                 });
             }
         }
@@ -1076,7 +1088,7 @@ public class CommonEventHandler {
                         player.getCapability(EnhancementProvider.ENHANCEMENT).ifPresent(eCap -> {
                             if(event.getTo().hasTag()) {
                                 final CompoundTag charmTag = event.getTo().getTag();
-                                eCap.setCharmTag(event.getSlotIndex(), charmTag);
+                                eCap.setCharmTag(event.getIdentifier(), event.getSlotIndex(), charmTag);
                             }
                         });
                     }
@@ -1155,6 +1167,37 @@ public class CommonEventHandler {
                         event.player.heal(heal);
                     }
                 }
+            }
+        }
+        if(event.player.level().getGameTime() % 40 == 1) {
+            if(event.player.hasEffect(ETERNAL_PREPARATION.get())) {
+                Inventory inventory = event.player.getInventory();
+                CuriosApi.getCuriosInventory(event.player).ifPresent(curiosInventory -> {
+                    final Optional<ICurioStacksHandler> charmInventory = curiosInventory.getStacksHandler("charm");
+                    final Optional<ICurioStacksHandler> genericInventory = curiosInventory.getStacksHandler("curio");
+
+                    charmInventory.ifPresent(inv -> {
+                        for(int i=0; i<inv.getStacks().getSlots(); i++) {
+                            ItemStack stackQuery = inv.getStacks().getStackInSlot(i);
+                            if(stackQuery.getItem() instanceof ContingencyCharm cc && VALID_CHARMS.contains(cc)) {
+                                if(stackQuery.hasTag()) {
+                                    int finalI = i;
+                                    event.player.getCapability(EnhancementProvider.ENHANCEMENT).ifPresent(eCap -> {
+                                        CompoundTag tagQuery = eCap.getCharmTagFromSlotIndex("charm", finalI);
+                                        if(tagQuery != null && !stackQuery.getTag().equals(tagQuery)) {
+                                            if(event.player.totalExperience < 12) {
+                                                event.player.removeEffect(ETERNAL_PREPARATION.get());
+                                            } else {
+                                                event.player.giveExperiencePoints(-12);
+                                                stackQuery.setTag(tagQuery.copy());
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                        }
+                    });
+                });
             }
         }
     }

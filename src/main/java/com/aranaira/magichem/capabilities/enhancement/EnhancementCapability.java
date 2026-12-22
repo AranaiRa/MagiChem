@@ -17,7 +17,7 @@ public class EnhancementCapability implements IEnhancementCapability {
     private long worldTimeForNextTrophyUse;
     private BlockPos lastDeathPos = null, deathRecoveryPos = null;
     private ResourceLocation lastDeathDim = null, deathRecoveryDim = null;
-    private final HashMap<Integer, CompoundTag> cachedCharms = new HashMap<>();
+    private final HashMap<String, CompoundTag> cachedCharms = new HashMap<>();
 
     @Override
     public long getBossTrophyUseTargetTime() {
@@ -77,22 +77,32 @@ public class EnhancementCapability implements IEnhancementCapability {
     }
 
     @Override
-    public CompoundTag getCharmTagFromSlotIndex(int pIndex) {
-        return cachedCharms.get(pIndex);
+    public CompoundTag getCharmTagFromSlotIndex(String pHandler, int pIndex) {
+        return cachedCharms.get(pHandler+pIndex);
     }
 
     @Override
-    public void setCharmTag(int pIndex, CompoundTag pSpell) {
-        cachedCharms.put(pIndex, pSpell);
+    public CompoundTag getCharmTagFromSlotIndex(String pPackedID) {
+        return cachedCharms.get(pPackedID);
     }
 
     @Override
-    public void clearCharmTagInSlot(int pIndex) {
-        cachedCharms.remove(pIndex);
+    public void setCharmTag(String pHandler, int pIndex, CompoundTag pSpell) {
+        cachedCharms.put(pHandler+pIndex, pSpell.copy());
     }
 
     @Override
-    public Set<Integer> getAllCharmSlotIndices() {
+    public void setCharmTag(String pPackedID, CompoundTag pSpell) {
+        cachedCharms.put(pPackedID, pSpell.copy());
+    }
+
+    @Override
+    public void clearCharmTagInSlot(String pHandler, int pIndex) {
+        cachedCharms.remove(pHandler+pIndex);
+    }
+
+    @Override
+    public Set<String> getAllCharmSlotIndices() {
         return cachedCharms.keySet();
     }
 
