@@ -93,17 +93,9 @@ public class GnosticOrbBlock extends BaseEntityBlock {
     @Override
     public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHit) {
         final ItemStack stack = pPlayer.getItemInHand(pHand);
-        if(pLevel.getBlockEntity(pPos) instanceof GnosticOrbBlockEntity orb) {
-            if(stack.getItem() == ItemRegistry.DEBUG_ORB.get() || pPlayer.hasEffect(MobEffectsRegistry.REGAL_BEARING.get())) {
-                if(orb.hasProphecyCooking()) orb.skipToFullCharge();
-                else if(orb.isProphecyReady()) {
-                    orb.finalizeProphecy(pPlayer);
-                    return InteractionResult.CONSUME;
-                }
-            }
-            else if (!pLevel.isClientSide()) {
+        if(pLevel.getBlockEntity(pPos) instanceof GnosticOrbBlockEntity orb && pHand == InteractionHand.MAIN_HAND) {
+            if (!pLevel.isClientSide()) {
                 if (!orb.hasProphecyCooking()) {
-
                     if (stack.getItem() instanceof MateriaItem mi) {
                         boolean isLuck = mi.getMateriaName().equals("luck");
 
@@ -118,6 +110,14 @@ public class GnosticOrbBlock extends BaseEntityBlock {
                 } else if (orb.isProphecyReady()) {
                     orb.finalizeProphecy(pPlayer);
                     return InteractionResult.CONSUME;
+                } else {
+                    if(stack.getItem() == ItemRegistry.DEBUG_ORB.get() || pPlayer.hasEffect(MobEffectsRegistry.REGAL_BEARING.get())) {
+                        if(orb.hasProphecyCooking()) orb.skipToFullCharge();
+                        else if(orb.isProphecyReady()) {
+                            orb.finalizeProphecy(pPlayer);
+                            return InteractionResult.CONSUME;
+                        }
+                    }
                 }
             }
         }
