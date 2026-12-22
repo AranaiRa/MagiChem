@@ -5,6 +5,7 @@ import com.aranaira.magichem.capabilities.enhancement.IEnhancementCapability.Enh
 import com.aranaira.magichem.capabilities.wisdom.IWisdomCapability;
 import com.aranaira.magichem.capabilities.wisdom.WisdomCapability;
 import com.mna.api.spells.attributes.Attribute;
+import com.mna.api.spells.base.ISpellDefinition;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -66,6 +67,13 @@ public class EnhancementProvider implements ICapabilitySerializable<Tag> {
             nbt.put("bossTrophyData", bossTrophyTag);
         }
 
+        CompoundTag charms = new CompoundTag();
+        for(int i : instance.getAllCharmSlotIndices()) {
+            charms.put("charmIn"+i, instance.getCharmTagFromSlotIndex(i));
+        }
+        if(charms.size() > 0)
+            nbt.put("charms", charms);
+
         return nbt;
     }
 
@@ -92,6 +100,15 @@ public class EnhancementProvider implements ICapabilitySerializable<Tag> {
                                 new ResourceLocation(deathTag.getString("recoveryDim"))
                         );
                     }
+                }
+            }
+
+            if(ct.contains("charms")) {
+                final CompoundTag charms = ct.getCompound("charms");
+                for(String key : charms.getAllKeys()) {
+                    final int index = Integer.parseInt(key.substring(7));
+
+                    instance.setCharmTag(index, ct.getCompound(key));
                 }
             }
         }

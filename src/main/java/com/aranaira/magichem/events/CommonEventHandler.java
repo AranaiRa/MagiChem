@@ -7,7 +7,6 @@ import com.aranaira.magichem.capabilities.wisdom.IWisdomCapability;
 import com.aranaira.magichem.capabilities.wisdom.WisdomProvider;
 import com.aranaira.magichem.config.ServerConfig;
 import com.aranaira.magichem.MagiChemMod;
-import com.aranaira.magichem.block.*;
 import com.aranaira.magichem.block.entity.*;
 import com.aranaira.magichem.block.entity.routers.*;
 import com.aranaira.magichem.capabilities.grime.GrimeProvider;
@@ -18,20 +17,14 @@ import com.aranaira.magichem.events.compat.HexereiEventHelper;
 import com.aranaira.magichem.fluid.AcidFluidType;
 import com.aranaira.magichem.foundation.*;
 import com.aranaira.magichem.foundation.enums.*;
-import com.aranaira.magichem.interop.OccultismCompat;
 import com.aranaira.magichem.item.ChaliceOfTearsItem;
 import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.item.PhilosophersStoneItem;
-import com.aranaira.magichem.networking.AdvancementQueryS2CPacket;
 import com.aranaira.magichem.networking.ResetWisdomToggleS2CPacket;
-import com.aranaira.magichem.networking.WisdomSyncC2SPacket;
 import com.aranaira.magichem.networking.WisdomSyncS2CPacket;
 import com.aranaira.magichem.registry.*;
-import com.aranaira.magichem.registry.compat.OccultismItemRegistry;
 import com.aranaira.magichem.util.InteropUtil;
 import com.google.common.collect.LinkedHashMultimap;
-import com.google.common.collect.Multimap;
-import com.google.common.collect.MultimapBuilder;
 import com.mna.api.blocks.WizardLabBlock;
 import com.mna.api.capabilities.IPlayerMagic;
 import com.mna.api.capabilities.IPlayerProgression;
@@ -42,7 +35,6 @@ import com.mna.api.events.construct.ConstructSprayTargetingEvent;
 import com.mna.api.faction.IFaction;
 import com.mna.api.spells.base.IModifiedSpellPart;
 import com.mna.api.spells.base.ISpellDefinition;
-import com.mna.api.spells.collections.Components;
 import com.mna.api.spells.parts.SpellEffect;
 import com.mna.blocks.BlockInit;
 import com.mna.blocks.artifice.BookStandBlock;
@@ -53,22 +45,16 @@ import com.mna.entities.constructs.animated.Construct;
 import com.mna.entities.faction.Pixie;
 import com.mna.entities.utility.WanderingWizard;
 import com.mna.items.ItemInit;
+import com.mna.items.artifice.charms.ContingencyCharm;
 import com.mna.items.sorcery.ItemSpell;
 import com.mna.tools.SummonUtils;
-import com.mna.tools.TeleportHelper;
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -82,21 +68,15 @@ import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.animal.AbstractSchoolingFish;
 import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -108,16 +88,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.event.ItemAttributeModifierEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
@@ -149,7 +123,6 @@ import static com.aranaira.magichem.foundation.MagiChemBlockStateProperties.*;
 import static com.aranaira.magichem.registry.MobEffectsRegistry.*;
 import static com.mna.api.faction.FactionIDs.*;
 import static com.mna.api.spells.collections.Components.*;
-import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
 @Mod.EventBusSubscriber(
         modid = MagiChemMod.MODID,
@@ -692,7 +665,7 @@ public class CommonEventHandler {
     @SubscribeEvent
     public static void onEffectExpired(MobEffectEvent.Expired event) {
         if (event.getEntity() instanceof Player player && event.getEffectInstance() != null) {
-            if (event.getEffectInstance().getEffect() == CHAINSPELL.get()) {
+            if (event.getEffectInstance().getEffect() == ETERNAL_PREPARATION.get()) {
                 player.sendSystemMessage(Component.translatable("feedback.trophy.council.expire"));
             } else if (event.getEffectInstance().getEffect() == REGAL_TWILIGHT.get()) {
                 player.sendSystemMessage(Component.translatable("feedback.trophy.fey.expire"));
@@ -734,7 +707,7 @@ public class CommonEventHandler {
             }
         }
 
-        if(caster.hasEffect(CHAINSPELL.get())) {
+        if(caster.hasEffect(ETERNAL_PREPARATION.get())) {
             if (event.getCooldown() > floor) {
                 int diff = event.getCooldown() - floor;
                 int xpCost = Math.max(1, diff / 8);
@@ -742,7 +715,7 @@ public class CommonEventHandler {
                 event.setCooldown(floor);
 
                 if (caster.totalExperience <= 0)
-                    caster.removeEffect(CHAINSPELL.get());
+                    caster.removeEffect(ETERNAL_PREPARATION.get());
             }
         }
     }
@@ -753,7 +726,7 @@ public class CommonEventHandler {
         if(!caster.level().isClientSide()) {
             final ISpellDefinition spell = event.getSpell();
 
-            if (caster.hasEffect(CHAINSPELL.get())) {
+            if (caster.hasEffect(ETERNAL_PREPARATION.get())) {
                 spell.setManaCost(spell.getManaCost() * 0.667f);
             }
             if (caster.hasEffect(EQUANIMITY.get())) {
@@ -1050,6 +1023,7 @@ public class CommonEventHandler {
         UUID_RING = UUID.fromString("78d0603e-1e08-42e9-80b2-84b7d9ca2c81");
     @SubscribeEvent
     public static void onCurioChange(CurioChangeEvent event) {
+        //Wisdom Stone
         if(event.getIdentifier().equals("wisdom")) {
             if(event.getEntity() instanceof ServerPlayer p && WisdomProvider.getCapability(p).isPresent()) {
                 WisdomProvider.getCapability(p).get().setIsDisabled(false);
@@ -1057,6 +1031,8 @@ public class CommonEventHandler {
                 MagiChemMod.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new ResetWisdomToggleS2CPacket());
             }
         }
+
+        //Add or remove Crown of Glory
         else if(event.getTo().getItem() == ItemRegistry.CROWN_OF_GLORY.get()) {
             CuriosApi.getCuriosInventory(event.getEntity()).ifPresent(inventory -> {
                 LinkedHashMultimap<@Nullable String, @Nullable AttributeModifier> map = LinkedHashMultimap.create();
@@ -1080,6 +1056,32 @@ public class CommonEventHandler {
                 map.put("charm", new AttributeModifier(UUID_CHARM, "crown_of_glory", 0, AttributeModifier.Operation.ADDITION));
                 inventory.addTransientSlotModifiers(map);
             });
+        }
+
+        //Bake contingencies for recall from Eternal Preparation
+        else if(event.getFrom().getItem() instanceof ContingencyCharm cc) {
+            if(event.getEntity() instanceof Player player) {
+                player.getCapability(EnhancementProvider.ENHANCEMENT).ifPresent(eCap -> {
+                    eCap.clearCharmTagInSlot(event.getSlotIndex());
+                });
+            }
+        }
+        else if(event.getTo().getItem() instanceof ContingencyCharm cc) {
+            if(event.getEntity() instanceof Player player) {
+                player.getCapability(PlayerProgressionProvider.PROGRESSION).ifPresent(pCap -> {
+                    final IFaction alliedFaction = pCap.getAlliedFaction();
+                    if(alliedFaction != null && alliedFaction.is(new ResourceLocation("mna:council")) && pCap.getTier() == 5) {
+                        CompoundTag spellTag = new CompoundTag();
+                        cc.getSpell(event.getTo(), player).writeToNBT(spellTag);
+                        player.getCapability(EnhancementProvider.ENHANCEMENT).ifPresent(eCap -> {
+                            if(event.getTo().hasTag()) {
+                                final CompoundTag charmTag = event.getTo().getTag();
+                                eCap.setCharmTag(event.getSlotIndex(), charmTag);
+                            }
+                        });
+                    }
+                });
+            }
         }
     }
 

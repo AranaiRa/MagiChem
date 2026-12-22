@@ -10,12 +10,10 @@ import com.aranaira.magichem.registry.MobEffectsRegistry;
 import com.aranaira.magichem.util.MathHelper;
 import com.mna.api.capabilities.IPlayerProgression;
 import com.mna.api.faction.IFaction;
-import com.mna.api.timing.DelayedEventQueue;
 import com.mna.capabilities.playerdata.progression.PlayerProgressionProvider;
 import com.mna.effects.EffectInit;
 import com.mna.entities.EntityInit;
 import com.mna.entities.faction.DemonImp;
-import com.mna.events.delayed.DelayedDimensionTeleportEvent;
 import com.mna.tools.SummonUtils;
 import com.mna.tools.TeleportHelper;
 import com.mojang.datafixers.util.Pair;
@@ -27,7 +25,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
@@ -184,10 +181,10 @@ public class BossTrophyBlock extends BaseEntityBlock {
     private void handleCouncilEffect(Level pLevel, BlockPos pPos, Player pPlayer, IEnhancementCapability pECap) {
         if(!pLevel.isClientSide()) {
             if (pLevel.getGameTime() >= pECap.getBossTrophyUseTargetTime()) {
-                if (!pPlayer.hasEffect(MobEffectsRegistry.CHAINSPELL.get())) {
+                if (!pPlayer.hasEffect(MobEffectsRegistry.ETERNAL_PREPARATION.get())) {
                     pPlayer.sendSystemMessage(Component.translatable("feedback.trophy.council.success"));
                     pPlayer.addEffect(new MobEffectInstance(
-                            MobEffectsRegistry.CHAINSPELL.get(), -1, 0, false, false, true
+                            MobEffectsRegistry.ETERNAL_PREPARATION.get(), -1, 0, false, false, true
                     ));
                     pECap.setBossTrophyUseTargetTime(pLevel.getGameTime() + 36000);
                 }

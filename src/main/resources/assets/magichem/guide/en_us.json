@@ -14122,39 +14122,25 @@
             "text": "The council keeps an extradimensional library of all of the knowledge they have ever hoarded. This strange magical slate and the crystalline artifact it's bound to act as a remote link to that repository of near-unlimited knowledge.\n\nWhen activated by a Council mage, the Shard confers "
           },
           {
-            "text": "Chainspell",
+            "text": "Eternal Preparation",
             "color": "dark_purple"
           },
           {
-            "text": " with an indefinite duration.\n\nWhile active, Chainspell "
+            "text": " with an indefinite duration.\n\nWhile active, Eternal Preparation reduces all spellcasting Mana costs by 33% and"
           },
           {
-            "text": "reduces mana costs",
+            "text": "consumes experience points",
             "color": "dark_purple"
           },
           {
-            "text": " by 33% and universally "
+            "text": " to restore a worn "
           },
           {
-            "text": "reduces spell cooldowns",
+            "text": "Exigent Charm's",
             "color": "dark_purple"
           },
           {
-            "text": " to 0.2 seconds (or 0.6 seconds if a damaging component is present). "
-          },
-          {
-            "text": "Experience points",
-            "color": "dark_purple"
-          },
-          {
-            "text": " are consumed on every Chainspell-modified cast. Spells with a larger cooldown require more experience points.\n\nOnce you no longer have experience points to spend, Chainspell ends.\n\nThe Shard of the Library Supernal can be activated once every "
-          },
-          {
-            "text": "30 minutes",
-            "color": "dark_purple"
-          },
-          {
-            "text": "."
+            "text": " stored spell after a few seconds."
           }
         ]
       },

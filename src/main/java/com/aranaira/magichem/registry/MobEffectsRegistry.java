@@ -26,7 +26,7 @@ public class MobEffectsRegistry {
     public static final RegistryObject<MobEffect> EVANESCENCE = EFFECTS.register("evanescence", EvanescenceEffect::new);
     public static final RegistryObject<MobEffect> BRUTALITY = EFFECTS.register("brutality", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff8f3631));
     public static final RegistryObject<MobEffect> MALICE = EFFECTS.register("malice", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff747456));
-    public static final RegistryObject<MobEffect> CHAINSPELL = EFFECTS.register("chainspell", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff3139d8));
+    public static final RegistryObject<MobEffect> ETERNAL_PREPARATION = EFFECTS.register("eternal_preparation", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff3139d8));
     public static final RegistryObject<MobEffect> REGAL_TWILIGHT = EFFECTS.register("regal_twilight", () -> new RegalTwilightEffect(MobEffectCategory.NEUTRAL, 0xff27753b));
     public static final RegistryObject<MobEffect> GOLDEN_RESURGENCE = EFFECTS.register("golden_resurgence", GoldenResurgenceEffect::new);
 
