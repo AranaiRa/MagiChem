@@ -79,7 +79,7 @@ public class GnosticOrbExecutorEntity extends Entity implements IEntityAdditiona
 //            PROPHECY_DATA.put("creature",  new Quadlet<>(4, 20, GnosticOrbExecutorEntity::preCacheCreature, GnosticOrbExecutorEntity::prophecyEffectCreature));
             PROPHECY_DATA.put("delight",   new Quadlet<>(7, 40, GnosticOrbExecutorEntity::preCacheDelight, GnosticOrbExecutorEntity::prophecyEffectDelight));
             PROPHECY_DATA.put("disaster",  new Quadlet<>(4, 75, GnosticOrbExecutorEntity::preCacheDisaster, GnosticOrbExecutorEntity::prophecyEffectDisaster));
-            PROPHECY_DATA.put("erosion",   new Quadlet<>(3, 120, GnosticOrbExecutorEntity::preCacheErosion, GnosticOrbExecutorEntity::prophecyEffectErosion));
+            PROPHECY_DATA.put("erosion",   new Quadlet<>(3, 360, GnosticOrbExecutorEntity::preCacheErosion, GnosticOrbExecutorEntity::prophecyEffectErosion));
             PROPHECY_DATA.put("exanimate", new Quadlet<>(4, 20, GnosticOrbExecutorEntity::preCacheExanimate, GnosticOrbExecutorEntity::prophecyEffectExanimate));
             PROPHECY_DATA.put("luck",      new Quadlet<>(1, 200, GnosticOrbExecutorEntity::preCacheLuck, GnosticOrbExecutorEntity::prophecyEffectLuck));
             PROPHECY_DATA.put("odors",     new Quadlet<>(1, 240, GnosticOrbExecutorEntity::preCacheOdors, GnosticOrbExecutorEntity::prophecyEffectOdors));
