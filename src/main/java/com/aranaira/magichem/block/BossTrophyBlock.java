@@ -3,7 +3,6 @@ package com.aranaira.magichem.block;
 import com.aranaira.magichem.block.entity.BossTrophyBlockEntity;
 import com.aranaira.magichem.capabilities.enhancement.EnhancementProvider;
 import com.aranaira.magichem.capabilities.enhancement.IEnhancementCapability;
-import com.aranaira.magichem.effects.RegalTwilightEffect;
 import com.aranaira.magichem.registry.BlockEntitiesRegistry;
 import com.aranaira.magichem.registry.BlockRegistry;
 import com.aranaira.magichem.registry.MobEffectsRegistry;
@@ -237,14 +236,13 @@ public class BossTrophyBlock extends BaseEntityBlock {
     private void handleFeyEffect(Level pLevel, BlockPos pPos, Player pPlayer, IEnhancementCapability pECap) {
         if (!pLevel.isClientSide()) {
             if(pLevel.getGameTime() >= pECap.getBossTrophyUseTargetTime()) {
-                if (!pPlayer.hasEffect(MobEffectsRegistry.REGAL_TWILIGHT.get())) {
+                if (!pPlayer.hasEffect(MobEffectsRegistry.REGAL_BEARING.get())) {
                     pPlayer.sendSystemMessage(Component.translatable("feedback.trophy.fey.success"));
                     pECap.setBossTrophyUseTargetTime(pLevel.getGameTime() + 36000);
 
                     pPlayer.addEffect(new MobEffectInstance(
-                            MobEffectsRegistry.REGAL_TWILIGHT.get(), 36000, 0, false, false, true
+                            MobEffectsRegistry.REGAL_BEARING.get(), 36000, 0, false, false, true
                     ));
-                    RegalTwilightEffect.updatePixies(pPlayer);
                 }
             }
             else {

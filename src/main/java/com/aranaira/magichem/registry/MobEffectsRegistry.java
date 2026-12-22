@@ -27,7 +27,8 @@ public class MobEffectsRegistry {
     public static final RegistryObject<MobEffect> BRUTALITY = EFFECTS.register("brutality", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff8f3631));
     public static final RegistryObject<MobEffect> MALICE = EFFECTS.register("malice", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff747456));
     public static final RegistryObject<MobEffect> ETERNAL_PREPARATION = EFFECTS.register("eternal_preparation", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff3139d8));
-    public static final RegistryObject<MobEffect> REGAL_TWILIGHT = EFFECTS.register("regal_twilight", () -> new RegalTwilightEffect(MobEffectCategory.NEUTRAL, 0xff27753b));
+    public static final RegistryObject<MobEffect> REGAL_BEARING = EFFECTS.register("regal_bearing", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xff27753b));
+    public static final RegistryObject<MobEffect> SUPPRESS_DROPS = EFFECTS.register("suppress_drops", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0x00000000));
     public static final RegistryObject<MobEffect> GOLDEN_RESURGENCE = EFFECTS.register("golden_resurgence", GoldenResurgenceEffect::new);
 
     public static final float[] BRUTALITY_INCOMING_DAMAGE_REDUCTION = {0.82f, 0.74f, 0.66f, 0.58f, 0.5f};

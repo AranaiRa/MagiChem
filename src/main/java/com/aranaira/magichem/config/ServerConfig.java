@@ -531,6 +531,10 @@ public class ServerConfig
             .comment("How long, in seconds, it takes for the Chalice of Tears to become usable again.")
             .defineInRange("chaliceOfTearsCooldown", 600, 1, Integer.MAX_VALUE);
 
+    private static final ForgeConfigSpec.IntValue REGAL_BEARING_COOLDOWN = BUILDER
+            .comment("How long, in ticks, the server must wait before doing another Regal Bearing cooldown.")
+            .defineInRange("chaliceOfTearsCooldown", 50, 0, Integer.MAX_VALUE);
+
     //GNOSTIC ORB
     private static final ForgeConfigSpec.ConfigValue<List<?>> GNOSTIC_ORB_PROPHECY_BLACKLIST = BUILDER
             .comment("A comma separated list of English admixture names. Disables Prophecies of that type of materia from being started. Use the name alone without a prefix, e.g. disaster instead of admixture_disaster.")
@@ -711,7 +715,8 @@ public class ServerConfig
         materiaManifestDistanceLimit,
         materiaManifestDefaultRange,
         slumberingIdolRange,
-        chaliceOfTearsCooldown;
+        chaliceOfTearsCooldown,
+        regalBearingCooldown;
     public static boolean
         canAzothDestroyBedrock,
         circlePowerReprocessing1Eternal,
@@ -869,5 +874,6 @@ public class ServerConfig
         materiaManifestDefaultRange = MATERIA_MANIFEST_DEFAULT_RANGE.get();
         slumberingIdolRange = SLUMBERING_IDOL_RANGE.get();
         chaliceOfTearsCooldown = CHALICE_OF_TEARS_COOLDOWN.get();
+        regalBearingCooldown = REGAL_BEARING_COOLDOWN.get();
     }
 }

@@ -36,6 +36,7 @@ import com.mna.api.faction.IFaction;
 import com.mna.api.spells.base.IModifiedSpellPart;
 import com.mna.api.spells.base.ISpellDefinition;
 import com.mna.api.spells.parts.SpellEffect;
+import com.mna.api.tools.MATags;
 import com.mna.blocks.BlockInit;
 import com.mna.blocks.artifice.BookStandBlock;
 import com.mna.capabilities.playerdata.magic.PlayerMagicProvider;
@@ -87,6 +88,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -111,6 +113,7 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -439,8 +442,8 @@ public class CommonEventHandler {
 
     @SubscribeEvent
     public static void onLivingDrops(LivingDropsEvent event) {
-        if(event.getSource().typeHolder().is(MagiChemDamageTypes.TREASURE_BOMB)) {
-            event.getLootingLevel();
+        if(event.getEntity().hasEffect(SUPPRESS_DROPS.get())) {
+            event.setCanceled(true);
         }
     }
 
@@ -668,7 +671,7 @@ public class CommonEventHandler {
         if (event.getEntity() instanceof Player player && event.getEffectInstance() != null) {
             if (event.getEffectInstance().getEffect() == ETERNAL_PREPARATION.get()) {
                 player.sendSystemMessage(Component.translatable("feedback.trophy.council.expire"));
-            } else if (event.getEffectInstance().getEffect() == REGAL_TWILIGHT.get()) {
+            } else if (event.getEffectInstance().getEffect() == REGAL_BEARING.get()) {
                 player.sendSystemMessage(Component.translatable("feedback.trophy.fey.expire"));
                 for (Mob summon : SummonUtils.getSummons(player)) {
                     if (summon instanceof Pixie pixie) {
@@ -1205,6 +1208,51 @@ public class CommonEventHandler {
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         pendingHeartEffects.remove(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onEntityChangeTarget(LivingChangeTargetEvent event) {
+        if(event.getNewTarget() instanceof Player player && !player.level().isClientSide() && player.hasEffect(REGAL_BEARING.get())) {
+            boolean doSummon = false;
+            if(!player.getPersistentData().contains("magichem:lastRegalSummon")) {
+                doSummon = true;
+            } else {
+                long lastSummon = player.getPersistentData().getLong("magichem:lastRegalSummon");
+                long gameTime = player.level().getGameTime();
+                if(ServerConfig.regalBearingCooldown == 0) {
+                    doSummon = true;
+                }
+                else if(gameTime < lastSummon) {
+                    doSummon = true;
+                }
+                else if(gameTime > lastSummon + ServerConfig.regalBearingCooldown) {
+                    doSummon = true;
+                }
+            }
+
+            if(doSummon){
+                EntityType<?> summon = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("minecraft:fox"));
+                if (summon != null) {
+                    BlockPos summonPos = event.getEntity().blockPosition().offset(new Vec3i((int) (-2.0D + Math.random() * 4.0D), 0, (int) (-2.0D + Math.random() * 4.0D)));
+                    if (player.level().getBlockState(summonPos).isPathfindable(player.level(), summonPos, PathComputationType.LAND)) {
+                        Entity summonInst = summon.create(player.level());
+                        if (summonInst instanceof Mob) {
+                            Mob summonMob = (Mob) summonInst;
+                            summonInst.setPos(Vec3.atBottomCenterOf(summonPos));
+                            summonMob.setTarget(event.getEntity());
+                            summonMob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, -1, 9));
+                            summonMob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, -1, 2));
+                            summonMob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, -1, 2));
+                            summonMob.getPersistentData().putBoolean("mna:deathflag", true);
+                            summonMob.addEffect(new MobEffectInstance(EffectInit.TIMED_DEATH.get(), 160));
+                            summonMob.addEffect(new MobEffectInstance(SUPPRESS_DROPS.get(), -1));
+                            player.getPersistentData().putLong("magichem:lastRegalSummon", player.level().getGameTime());
+                            player.level().addFreshEntity(summonMob);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private static int effectIndex(MobEffectInstance effect, int arrayLength) {
