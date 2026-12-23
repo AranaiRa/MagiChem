@@ -1,0 +1,15 @@
+{
+  "type": "magichem:distillation_fabrication",
+  "wisdom": 5,
+  "categories": 1,
+  "output_rate": 1.0,
+  "batch_size": 1,
+  "object": { "item": "mna:harmonic_spire" },
+  "components": [
+    { "item": "magichem:admixture_realm", "count": 27 },
+    { "item": "magichem:admixture_energy", "count": 12 },
+    { "item": "magichem:admixture_crystal", "count": 6 },
+    { "item": "magichem:admixture_stone", "count": 5 },
+    { "item": "magichem:essentia_citrinitas", "count": 7 }
+  ]
+}

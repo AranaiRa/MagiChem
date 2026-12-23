@@ -8,7 +8,7 @@
   "components": [
     { "item": "magichem:admixture_darkness", "count": 12 },
     { "item": "magichem:admixture_sound", "count": 9 },
-    { "item": "magichem:admixture_alien", "count": 2 },
+    { "item": "magichem:admixture_quandaries", "count": 7 },
     { "item": "magichem:admixture_monster", "count": 1 },
     { "item": "magichem:essentia_albedo", "count": 2 }
   ]

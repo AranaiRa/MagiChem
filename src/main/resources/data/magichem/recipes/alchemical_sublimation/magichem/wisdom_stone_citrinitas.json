@@ -57,7 +57,7 @@
       ],
       "materia": [
         { "item": "magichem:admixture_change", "count": 100 },
-        { "item": "magichem:admixture_curse", "count": 70 },
+        { "item": "magichem:admixture_quandaries", "count": 70 },
         { "item": "magichem:admixture_sleep", "count": 70 },
         { "item": "magichem:essentia_citrinitas", "count": 40 }
       ]

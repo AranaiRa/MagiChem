@@ -9,7 +9,7 @@
     { "item": "magichem:admixture_sorcery", "count": 24 },
     { "item": "magichem:admixture_thought", "count": 12 },
     { "item": "magichem:admixture_permanence", "count": 6 },
-    { "item": "magichem:essentia_wrought", "count": 4 },
+    { "item": "magichem:admixture_quandaries", "count": 2 },
     { "item": "magichem:essentia_precious", "count": 4 }
   ]
 }

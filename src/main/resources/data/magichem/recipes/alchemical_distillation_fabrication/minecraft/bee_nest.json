@@ -8,6 +8,7 @@
   "components": [
     { "item": "magichem:admixture_nectar", "count": 9 },
     { "item": "magichem:admixture_realm", "count": 3 },
+    { "item": "magichem:admixture_quandaries", "count": 1 },
     { "item": "magichem:essentia_nourishing", "count": 6 },
     { "item": "magichem:essentia_verdant", "count": 6 }
   ]

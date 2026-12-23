@@ -1,0 +1,13 @@
+{
+  "type": "magichem:distillation_fabrication",
+  "wisdom": 2,
+  "categories": 1,
+  "output_rate": 0.333,
+  "batch_size": 1,
+  "object": { "item": "mna:witchwood_sign" },
+  "components": [
+    { "item": "magichem:admixture_wood", "count": 2 },
+    { "item": "magichem:admixture_instrument", "count": 1 },
+    { "item": "magichem:admixture_quandaries", "count": 1 }
+  ]
+}

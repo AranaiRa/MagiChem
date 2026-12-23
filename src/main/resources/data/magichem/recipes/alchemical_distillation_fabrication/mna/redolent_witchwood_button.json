@@ -1,0 +1,14 @@
+{
+  "type": "magichem:distillation_fabrication",
+  "wisdom": 2,
+  "categories": 1,
+  "output_rate": 0.125,
+  "batch_size": 16,
+  "object": { "item": "mna:redolent_witchwood_button" },
+  "components": [
+    { "item": "magichem:admixture_wood", "count": 1 },
+    { "item": "magichem:admixture_quandaries", "count": 1 },
+    { "item": "magichem:admixture_signals", "count": 1 },
+    { "item": "magichem:essentia_wrought", "count": 1 }
+  ]
+}

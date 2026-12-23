@@ -10,6 +10,6 @@
     { "item": "magichem:admixture_travel", "count": 24 },
     { "item": "magichem:admixture_crystal", "count": 8 },
     { "item": "magichem:admixture_sight", "count": 6 },
-    { "item": "magichem:essentia_precious", "count": 4 }
+    { "item": "magichem:admixture_quandaries", "count": 4 }
   ]
 }

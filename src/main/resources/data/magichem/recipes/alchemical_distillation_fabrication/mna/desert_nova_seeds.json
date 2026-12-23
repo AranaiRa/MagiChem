@@ -1,0 +1,13 @@
+{
+  "type": "magichem:distillation_fabrication",
+  "wisdom": 5,
+  "categories": 8,
+  "output_rate": 0.5,
+  "batch_size": 8,
+  "object": { "item": "mna:desert_nova_seeds" },
+  "components": [
+    { "item": "magichem:admixture_nectar", "count": 2 },
+    { "item": "magichem:admixture_mana", "count": 1 },
+    { "item": "magichem:admixture_wastes", "count": 1 }
+  ]
+}
