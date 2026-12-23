@@ -32,7 +32,7 @@ public class ConstructDeviceNeedsProvisioning extends ConstructConditional<Const
         BlockEntity be = construct.asEntity().level().getBlockEntity(targetApparatus);
 
         if(be instanceof IMateriaProvisionRequester impr) {
-            return impr.needsProvisioning();
+            return impr.needsProvisioning() && !impr.getProvisioningNeeds().isEmpty();
         }
 
         return false;
