@@ -1,0 +1,64 @@
+{
+  "type": "magichem:sublimation",
+  "tier": 3,
+  "wisdom": 1,
+  "forbidden_advancement": "magichem:craft_a_relic",
+  "granted_advancement": "magichem:craft_a_relic",
+  "object": {
+    "item": "mna:astro_blade"
+  },
+  "stages": [
+    {
+      "experience": 20,
+      "components": [
+        { "item": "minecraft:respawn_anchor" },
+        { "item": "minecraft:netherite_boots" },
+        { "item": "minecraft:respawn_anchor" }
+      ],
+      "materia": [
+        { "item": "magichem:admixture_instrument", "count": 128 },
+        { "item": "magichem:admixture_travel", "count": 58 },
+        { "item": "magichem:admixture_realm", "count": 35 }
+      ]
+    },
+    {
+      "experience": 25,
+      "components": [
+        { "item": "minecraft:skulk_shrieker" },
+        { "item": "magichem:sidereal_orb" },
+        { "item": "minecraft:skulk_shrieker" }
+      ],
+      "materia": [
+        { "item": "magichem:admixture_quandaries", "count": 99 },
+        { "item": "magichem:admixture_wizard", "count": 63 },
+        { "item": "magichem:essentia_nigredo", "count": 36 }
+      ]
+    },
+    {
+      "experience": 30,
+      "components": [
+        { "item": "mna:rune_ender" },
+        { "item": "magichem:inert_wisdom_stone" },
+        { "item": "mna:rune_ender" }
+      ],
+      "materia": [
+        { "item": "magichem:admixture_motion", "count": 80 },
+        { "item": "magichem:admixture_potential", "count": 49 },
+        { "item": "magichem:essentia_albedo", "count": 24 }
+      ]
+    },
+    {
+      "experience": 35,
+      "components": [
+        { "item": "mna:constructs/rune_hammer" },
+        { "item": "minecraft:gold_block" },
+        { "item": "mna:constructs/rune_hammer" }
+      ],
+      "materia": [
+        { "item": "magichem:admixture_adornment", "count": 74 },
+        { "item": "magichem:admixture_legend", "count": 6 },
+        { "item": "magichem:essentia_citrinitas", "count": 16 }
+      ]
+    }
+  ]
+}
