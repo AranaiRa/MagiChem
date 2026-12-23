@@ -1,0 +1,9 @@
+{
+  "type": "magichem:vitriolation",
+  "minimumAcidStrength": 0,
+  "acidConsumed": 125,
+  "inputFluidOverride": "magichem:aqua_fortis",
+  "duration": 1,
+  "inputItem": { "item": "minecraft:glass_bottle", "count": 1 },
+  "resultItem": { "item": "magichem:acid_flask_fortis", "count": 1 }
+}
