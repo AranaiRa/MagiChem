@@ -1,0 +1,13 @@
+{
+  "type": "magichem:add_item",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/pillager_outpost"
+    }
+  ],
+  "item": "magichem:treasure_bomb",
+  "chance": 0.02,
+  "min": 1,
+  "max": 1
+}
