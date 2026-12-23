@@ -1,5 +1,7 @@
 package com.aranaira.magichem.item;
 
+import com.aranaira.magichem.recipe.ExaltationRecipe;
+import com.aranaira.magichem.recipe.SublimationRecipe;
 import com.aranaira.magichem.registry.ItemRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -35,6 +37,10 @@ public class CraftingInProgressItem extends Item {
             pTooltipComponents.add(Component.empty()
                     .append(Component.translatable("tooltip.magichem.sublimation_in_progress.line1").withStyle(ChatFormatting.DARK_GRAY))
             );
+            if(pLevel != null && nbt.contains("recipeId")) {
+                SublimationRecipe recipe = SublimationRecipe.getSublimationRecipeById(pLevel, new ResourceLocation(nbt.getString("recipeId")));
+                if(recipe != null) addResultLine(pTooltipComponents, "tooltip.magichem.sublimation_in_progress.line2", recipe.getResultItem());
+            }
             if (nbt.contains("alchemyObject")) {
                 ResourceLocation rl = new ResourceLocation(nbt.getString("alchemyObject"));
                 Item itemQuery = ForgeRegistries.ITEMS.getValue(rl);
@@ -50,6 +56,10 @@ public class CraftingInProgressItem extends Item {
             pTooltipComponents.add(Component.empty()
                     .append(Component.translatable("tooltip.magichem.exaltation_in_progress.line1").withStyle(ChatFormatting.DARK_GRAY))
             );
+            if(pLevel != null && nbt.contains("recipeId")) {
+                ExaltationRecipe recipe = ExaltationRecipe.getExaltationRecipeById(pLevel, new ResourceLocation(nbt.getString("recipeId")));
+                if(recipe != null) addResultLine(pTooltipComponents, "tooltip.magichem.exaltation_in_progress.line2", recipe.getResultItem());
+            }
             if (nbt.contains("result")) {
                 ResourceLocation rl = new ResourceLocation(nbt.getString("result"));
                 Item itemQuery = ForgeRegistries.ITEMS.getValue(rl);
@@ -63,5 +73,13 @@ public class CraftingInProgressItem extends Item {
         }
 
         super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+    }
+
+    private static void addResultLine(List<Component> pTooltip, String pKey, ItemStack pResult) {
+        pTooltip.add(Component.empty());
+        pTooltip.add(Component.empty()
+                .append(Component.translatable(pKey).withStyle(ChatFormatting.DARK_GRAY))
+                .append(pResult.getHoverName().copy().withStyle(ChatFormatting.DARK_AQUA))
+        );
     }
 }

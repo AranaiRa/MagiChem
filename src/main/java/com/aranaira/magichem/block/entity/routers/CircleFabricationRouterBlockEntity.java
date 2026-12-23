@@ -6,6 +6,7 @@ import com.aranaira.magichem.block.GrandDistilleryRouterBlock;
 import com.aranaira.magichem.block.entity.CircleFabricationBlockEntity;
 import com.aranaira.magichem.block.entity.CirclePowerBlockEntity;
 import com.aranaira.magichem.foundation.*;
+import com.aranaira.magichem.foundation.enums.DevicePlugDirection;
 import com.aranaira.magichem.foundation.enums.GrandDistilleryRouterType;
 import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.registry.BlockEntitiesRegistry;
@@ -37,7 +38,7 @@ import java.util.Map;
 import static com.aranaira.magichem.foundation.MagiChemBlockStateProperties.ROUTER_TYPE_CIRCLE_FABRICATION;
 import static com.aranaira.magichem.foundation.MagiChemBlockStateProperties.ROUTER_TYPE_CIRCLE_POWER;
 
-public class CircleFabricationRouterBlockEntity extends BlockEntity implements MenuProvider, INoCreativeTab, IDestroysMasterOnDestruction, IHasDeviceRecipeSlot, IMateriaProvisionRequester, IMateriaSortingRequester, ICanHaveUnbottledMateriaInInputTray {
+public class CircleFabricationRouterBlockEntity extends BlockEntity implements MenuProvider, INoCreativeTab, IDestroysMasterOnDestruction, IHasDeviceRecipeSlot, IMateriaProvisionRequester, IMateriaSortingRequester, IShlorpReceiver, IRouterBlockEntity, ICanHaveUnbottledMateriaInInputTray {
     private BlockPos masterPos;
     private CircleFabricationBlockEntity master;
 
@@ -163,37 +164,60 @@ public class CircleFabricationRouterBlockEntity extends BlockEntity implements M
 
     @Override
     public boolean allowIncreasedDeliverySize() {
-        return false;
+        return getMaster() != null && getMaster().allowIncreasedDeliverySize();
     }
 
     @Override
     public boolean needsProvisioning() {
-        return false;
+        return getMaster() != null && getMaster().needsProvisioning();
     }
 
     @Override
     public Map<MateriaItem, Integer> getProvisioningNeeds() {
-        return null;
+        return getMaster() == null ? Map.of() : getMaster().getProvisioningNeeds();
     }
 
     @Override
     public void setProvisioningInProgress(MateriaItem pMateriaItem) {
-
+        if(getMaster() != null)
+            getMaster().setProvisioningInProgress(pMateriaItem);
     }
 
     @Override
     public void cancelProvisioningInProgress(MateriaItem pMateriaItem) {
-
+        if(getMaster() != null)
+            getMaster().cancelProvisioningInProgress(pMateriaItem);
     }
 
     @Override
     public void provide(ItemStack pStack) {
+        if(getMaster() != null)
+            getMaster().provide(pStack);
+    }
 
+    @Override
+    public int canAcceptStackFromShlorp(ItemStack pStack) {
+        return getMaster() == null ? 0 : getMaster().canAcceptStackFromShlorp(pStack);
+    }
+
+    @Override
+    public int insertStackFromShlorp(ItemStack pStack) {
+        return getMaster() == null ? 0 : getMaster().insertStackFromShlorp(pStack);
     }
 
     @Override
     public boolean needsSorting() {
-        return false;
+        return getMaster() != null && getMaster().needsSorting();
+    }
+
+    @Override
+    public Direction getFacing() {
+        return getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
+    }
+
+    @Override
+    public DevicePlugDirection getPlugDirection() {
+        return DevicePlugDirection.NONE;
     }
 
     @Override

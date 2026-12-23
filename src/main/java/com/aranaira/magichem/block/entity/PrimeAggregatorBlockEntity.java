@@ -13,6 +13,7 @@ import com.aranaira.magichem.item.MateriaItem;
 import com.aranaira.magichem.recipe.ExaltationRecipe;
 import com.aranaira.magichem.recipe.RecipeNbtHelper;
 import com.aranaira.magichem.registry.BlockEntitiesRegistry;
+import com.aranaira.magichem.registry.BlockRegistry;
 import com.aranaira.magichem.registry.FluidRegistry;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.aranaira.magichem.util.*;
@@ -34,6 +35,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -113,7 +115,7 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
 
             @Override
             public boolean isItemValid(int slot, @NotNull ItemStack stack) {
-                if(slot == SLOT_PROGRESS_HOLDER) return stack.getItem() == ItemRegistry.EXALTATION_IN_PROGRESS.get();
+                if(slot == SLOT_PROGRESS_HOLDER) return stack.getItem() == ItemRegistry.EXALTATION_IN_PROGRESS.get() && getStackInSlot(slot).isEmpty();
                 if(currentRecipe != null) {
                     if(slot == SLOT_ITEM_INPUT) return stack.getItem() == currentRecipe.getItemType();
                     else if(slot == SLOT_MATERIA_INPUT) return stack.getItem() == currentRecipe.getMateriaType();
@@ -194,7 +196,7 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
         }
     }
 
-    private CompoundTag packCraftDataToTag() {
+    public CompoundTag packCraftDataToTag() {
         CompoundTag nbt = new CompoundTag();
 
         int existingAnimStage = -1;
@@ -202,6 +204,9 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
         if(!progressHolder.isEmpty() && progressHolder.hasTag()) {
             CompoundTag existing = progressHolder.getTag();
             if(existing.contains("animStage")) existingAnimStage = existing.getInt("animStage");
+            //Nothing newer to write, so the item keeps the data it already has
+            if(currentRecipe == null || existingAnimStage > animStage)
+                return existing.copy();
         }
 
         if(currentRecipe != null) {
@@ -326,6 +331,7 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
         if(er != null) {
             this.doDeferredRecipeCheck = false;
             this.currentRecipe = er;
+            this.clearRecipeAfterNextProcess = false;
             this.preservedInput = ItemStack.EMPTY;
             this.clearDeliveries();
             this.animStage = ANIM_STAGE_IDLE;
@@ -334,6 +340,14 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
     }
 
     public void clearRecipe() {
+        //First press mid-craft only marks the recipe, so the craft can finish
+        if(this.animStage != ANIM_STAGE_IDLE && !this.clearRecipeAfterNextProcess) {
+            this.clearRecipeAfterNextProcess = true;
+            this.syncAndSave();
+            return;
+        }
+        this.clearRecipeAfterNextProcess = false;
+
         final ItemStack progressHolder = this.itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
         if(!progressHolder.isEmpty()) {
             progressHolder.setTag(packCraftDataToTag());
@@ -403,12 +417,12 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
         nbt.put("deliveries", deliveryTag);
 
         CompoundTag partialDeliveryTag = new CompoundTag();
-        deliveryTag.putFloat("partialEnder", partialEldrinDelivered.get(ENDER));
-        deliveryTag.putFloat("partialEarth", partialEldrinDelivered.get(EARTH));
-        deliveryTag.putFloat("partialWater", partialEldrinDelivered.get(WATER));
-        deliveryTag.putFloat("partialAir", partialEldrinDelivered.get(WIND));
-        deliveryTag.putFloat("partialFire", partialEldrinDelivered.get(FIRE));
-        deliveryTag.putFloat("partialArcane", partialEldrinDelivered.get(ARCANE));
+        partialDeliveryTag.putFloat("partialEnder", partialEldrinDelivered.get(ENDER));
+        partialDeliveryTag.putFloat("partialEarth", partialEldrinDelivered.get(EARTH));
+        partialDeliveryTag.putFloat("partialWater", partialEldrinDelivered.get(WATER));
+        partialDeliveryTag.putFloat("partialAir", partialEldrinDelivered.get(WIND));
+        partialDeliveryTag.putFloat("partialFire", partialEldrinDelivered.get(FIRE));
+        partialDeliveryTag.putFloat("partialArcane", partialEldrinDelivered.get(ARCANE));
         nbt.put("partialDeliveries", partialDeliveryTag);
 
         nbt.putBoolean("itemProvisionInProgress", itemProvisionInProgress);
@@ -1469,6 +1483,7 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
         } else {
             this.doDeferredRecipeCheck = false;
             this.currentRecipe = recipeQuery;
+            this.clearRecipeAfterNextProcess = false;
             this.preservedInput = ItemStack.EMPTY;
             this.clearDeliveries();
             this.animStage = ANIM_STAGE_IDLE;
@@ -1489,12 +1504,35 @@ public class PrimeAggregatorBlockEntity extends BlockEntity implements MenuProvi
 
     @Override
     public void packDataToBlockItem() {
+        //The craft travels on the in-progress item, the same as when a player takes it out
+        final ItemStack progressHolder = itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
+        if(!progressHolder.isEmpty()) progressHolder.setTag(packCraftDataToTag());
 
+        CompoundTag nbt = new CompoundTag();
+        nbt.put("inventory", itemHandler.serializeNBT());
+        nbt.putInt("fluidContents", containedSlurry.getAmount());
+
+        ItemStack stack = new ItemStack(BlockRegistry.PRIME_AGGREGATOR.get());
+        stack.setTag(nbt);
+
+        Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
     }
 
     @Override
     public void unpackDataFromNBT(CompoundTag pNBT) {
+        final CompoundTag inventoryTag = pNBT.getCompound("inventory");
+        if(inventoryTag.getInt("Size") == SLOT_COUNT) {
+            itemHandler.deserializeNBT(inventoryTag);
 
+            //Loading the inventory doesn't restart the craft, so it is read from the item here
+            final ItemStack progressHolder = itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
+            if(progressHolder.hasTag()) unpackCraftDataFromTag(progressHolder.getTag());
+        }
+
+        final int slurry = pNBT.getInt("fluidContents");
+        if(slurry > 0) containedSlurry = new FluidStack(FluidRegistry.ACADEMIC_SLURRY.get(), slurry);
+
+        syncAndSave();
     }
 
     ////////////////////
