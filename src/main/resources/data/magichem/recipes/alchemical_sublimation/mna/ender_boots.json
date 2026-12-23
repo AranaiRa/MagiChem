@@ -5,7 +5,7 @@
   "forbidden_advancement": "magichem:craft_a_relic",
   "granted_advancement": "magichem:craft_a_relic",
   "object": {
-    "item": "mna:astro_blade"
+    "item": "mna:ender_boots"
   },
   "stages": [
     {
@@ -24,9 +24,9 @@
     {
       "experience": 25,
       "components": [
-        { "item": "minecraft:skulk_shrieker" },
+        { "item": "minecraft:sculk_shrieker" },
         { "item": "magichem:sidereal_orb" },
-        { "item": "minecraft:skulk_shrieker" }
+        { "item": "minecraft:sculk_shrieker" }
       ],
       "materia": [
         { "item": "magichem:admixture_quandaries", "count": 99 },
