@@ -1,16 +1,28 @@
 {
   "replace": false,
   "entries": [
-    "magichem:ma_structure_loot_nigredo",
-    "magichem:ma_structure_loot_sonic_bomb",
-    "magichem:tier_1_cache",
-    "magichem:tier_2_cache",
-    "magichem:tier_3_cache",
-    "magichem:tier_4_cache",
-    "magichem:tier_5_cache",
     "magichem:boss_trophy_council",
     "magichem:boss_trophy_fey",
     "magichem:boss_trophy_demons",
-    "magichem:boss_trophy_undead"
+    "magichem:boss_trophy_undead",
+    "magichem:ma_structure_loot_acid_flask_simple",
+    "magichem:ma_structure_loot_acid_flask_fortis",
+    "magichem:ma_structure_loot_nigredo",
+    "magichem:ma_structure_loot_sonic_bomb",
+    "magichem:ma_structure_loot_treasure_bomb",
+    "magichem:pillager_outpost_acid_flask_fortis",
+    "magichem:pillager_outpost_acid_flask_simple",
+    "magichem:pillager_outpost_treasure_bomb",
+    "magichem:simple_dungeon_acid_flask_simple",
+    "magichem:tier_1_cache_nigredo",
+    "magichem:tier_2_cache_nigredo",
+    "magichem:tier_3_cache_albedo",
+    "magichem:tier_4_cache_citrinitas",
+    "magichem:tier_5_cache_rubedo",
+    "magichem:tier_1_cache_acid_flask_simple",
+    "magichem:tier_2_cache_acid_flask_fortis",
+    "magichem:tier_3_cache_acid_flask_regia",
+    "magichem:tier_4_cache_acid_flask_vitriol",
+    "magichem:tier_5_cache_acid_flask_azoth"
   ]
 }
