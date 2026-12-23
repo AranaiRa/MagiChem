@@ -228,7 +228,7 @@ public class AlchemicalNexusScreen extends AbstractContainerScreen<AlchemicalNex
             pGuiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
         }
 
-        dim = ((menu.blockEntity.getAnimStage() == ANIM_STAGE_IDLE || menu.blockEntity.getAnimStage() == ANIM_STAGE_CRAFTING_IDLE) && menu.blockEntity.getCraftingStage() == 0) ? 1.0f : 0.5f;
+        dim = menu.blockEntity.canChangeRecipe() ? 1.0f : 0.5f;
         pGuiGraphics.setColor(dim, dim, dim, 1.0f);
         pGuiGraphics.blit(TEXTURE, x + PANEL_RECIPE_X, y + PANEL_RECIPE_Y, PANEL_RECIPE_U, 0, PANEL_RECIPE_W, PANEL_RECIPE_H);
         pGuiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
@@ -333,7 +333,7 @@ public class AlchemicalNexusScreen extends AbstractContainerScreen<AlchemicalNex
             for(int x=0; x<3; x++) {
                 recipeSelectButtons[c] = new ButtonData(this.addRenderableWidget(new AlchemicalNexusButtonRecipeSelector(
                         this, c, this.leftPos, this.topPos, 18, 18, 46, 220, TEXTURE, button -> {
-                    if(menu.blockEntity.getAnimStage() == AlchemicalNexusBlockEntity.ANIM_STAGE_IDLE) {
+                    if(menu.blockEntity.canChangeRecipe()) {
                         AlchemicalNexusScreen query = (AlchemicalNexusScreen) ((AlchemicalNexusButtonRecipeSelector) button).getScreen();
                         query.setActiveRecipe(((AlchemicalNexusButtonRecipeSelector) button).getArrayIndex());
                     }
@@ -479,7 +479,7 @@ public class AlchemicalNexusScreen extends AbstractContainerScreen<AlchemicalNex
         //Items in recipe picker
         if(pX >= x+TOOLTIP_RECIPE_ZONE_X && pX <= x+TOOLTIP_RECIPE_ZONE_X+TOOLTIP_RECIPE_ZONE_W &&
                 pY >= y+TOOLTIP_RECIPE_ZONE_Y && pY <= y+TOOLTIP_RECIPE_ZONE_Y+TOOLTIP_RECIPE_ZONE_H) {
-            if(menu.blockEntity.getAnimStage() == ANIM_STAGE_IDLE) {
+            if(menu.blockEntity.canChangeRecipe()) {
                 int mx = pX - (x + TOOLTIP_RECIPE_ZONE_X);
                 int my = pY - (y + TOOLTIP_RECIPE_ZONE_Y);
                 int id = ((my / 18) * 3) + ((mx / 18) % 3);

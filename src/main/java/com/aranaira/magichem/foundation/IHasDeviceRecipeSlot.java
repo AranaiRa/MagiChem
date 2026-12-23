@@ -14,7 +14,8 @@ public interface IHasDeviceRecipeSlot {
         ERROR_CODE_NO_SUCH_RECIPE = 4,
         ERROR_CODE_INSUFFICIENT_WISDOM = 5,
         ERROR_CODE_REQUIRED_ADVANCEMENT_MISSING = 6,
-        ERROR_CODE_FORBIDDEN_ADVANCEMENT_PRESENT = 7;
+        ERROR_CODE_FORBIDDEN_ADVANCEMENT_PRESENT = 7,
+        ERROR_CODE_DEVICE_BUSY = 8;
 
     byte setRecipe(ItemStack pStack, Player player);
 

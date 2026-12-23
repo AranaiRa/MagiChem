@@ -191,6 +191,7 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                 if (slot == BypassedItemHandler.ConvertSlot(SLOT_PROGRESS_HOLDER)) {
                     slot = BypassedItemHandler.ConvertSlot(slot);
                     final ItemStack stackInSlot = itemHandler.getStackInSlot(slot).copy();
+                    if(stackInSlot.isEmpty()) return ItemStack.EMPTY;
                     stackInSlot.setTag(packCraftDataToTag());
                     if(!simulate)
                         itemHandler.setStackInSlot(slot, ItemStack.EMPTY);
@@ -218,6 +219,7 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                     return stack.getItem().equals(component.getItem());
                 }
                 else if(slot == SLOT_PROGRESS_HOLDER) {
+                    if(!getStackInSlot(slot).isEmpty()) return false;
                     if(stack.getItem() == ItemRegistry.SUBLIMATION_IN_PROGRESS.get()) {
                         if(stack.hasTag() && level != null && !level.isClientSide()) {
                             CompoundTag nbt = stack.getTag();
@@ -316,6 +318,14 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
         lazyFluidHandler = LazyOptional.of(() -> this);
         doDeferredRecipeCheck = true;
         linkPlugins();
+        if(!level.isClientSide()) {
+            //Anything lost on its way here would otherwise stay marked as coming forever
+            itemsInTransit = false;
+            for(int i=0; i<satisfactionDemands.size(); i++) {
+                Triplet<MateriaItem, Integer, Boolean> demand = satisfactionDemands.get(i);
+                satisfactionDemands.set(i, new Triplet<>(demand.getFirst(), demand.getSecond(), false));
+            }
+        }
     }
 
     @Override
@@ -455,7 +465,21 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
+    public void saveCraftToItem() {
+        final ItemStack progressHolder = itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
+        if(!progressHolder.isEmpty()) progressHolder.setTag(packCraftDataToTag());
+    }
+
     public CompoundTag packCraftDataToTag() {
+        //Until the craft reaches the shlorps it hasn't used the item yet, so the item keeps its own data
+        final ItemStack progressHolder = itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
+        final boolean craftUsesItem = currentRecipe != null
+                && animStage != ANIM_STAGE_IDLE
+                && animStage != ANIM_STAGE_RAMP_SPEEDUP && animStage != ANIM_STAGE_RAMP_CIRCLE
+                && animStage != ANIM_STAGE_CANCEL_SPEEDUP && animStage != ANIM_STAGE_CANCEL_CIRCLE;
+        if(!craftUsesItem && progressHolder.hasTag())
+            return progressHolder.getTag().copy();
+
         CompoundTag nbt = new CompoundTag();
 
         if(currentRecipe != null) {
@@ -547,6 +571,7 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
 
     @Override
     public void packDataToBlockItem() {
+        saveCraftToItem();
         ItemStack stack = new ItemStack(BlockRegistry.ALCHEMICAL_NEXUS.get());
 
         CompoundTag nbt = new CompoundTag();
@@ -584,6 +609,9 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
         if (pNBT.contains("slurry")) {
             containedSlurry = new FluidStack(FluidRegistry.ACADEMIC_SLURRY.get(), pNBT.getInt("slurry"));
         }
+        //Loading the inventory doesn't restart the craft, so it is read from the item here
+        final ItemStack progressHolder = itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
+        if(level != null && !level.isClientSide() && progressHolder.hasTag()) unpackCraftDataFromTag(progressHolder.getTag());
     }
 
     ////////////////////
@@ -800,7 +828,7 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                                             }
                                         }
 
-                                        if (amount == 0) break;
+                                        if (amount <= 0) break;
 
                                         //create shlorp
                                         ShlorpEntity se = new ShlorpEntity(EntitiesRegistry.SHLORP_ENTITY.get(), pLevel);
@@ -847,7 +875,7 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                                                 }
                                             }
 
-                                            if (amount == 0) break;
+                                            if (amount <= 0) break;
 
                                             //create shlorp
                                             ShlorpEntity se = new ShlorpEntity(EntitiesRegistry.SHLORP_ENTITY.get(), pLevel);
@@ -1144,7 +1172,8 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                                         markedPairs.add(new Pair<>(single, markedPos));
                                     }
                                     else if(be instanceof AbstractMateriaStorageMultiTypeBlockEntity multi) {
-                                        markedPairs.add(new Pair<>(multi, markedPos));
+                                        if(!(multi instanceof MagicMirrorBlockEntity) && !(multi instanceof MirrorLabyrinthBlockEntity) && !(multi instanceof MirrorLabyrinthRouterBlockEntity))
+                                            markedPairs.add(new Pair<>(multi, markedPos));
                                     }
                                 }
                             }
@@ -1159,7 +1188,8 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                             markedPairs.add(new Pair<>(single, markedPos));
                         }
                         if(be instanceof AbstractMateriaStorageMultiTypeBlockEntity multi) {
-                            markedPairs.add(new Pair<>(multi, markedPos));
+                            if(!(multi instanceof MagicMirrorBlockEntity) && !(multi instanceof MirrorLabyrinthBlockEntity) && !(multi instanceof MirrorLabyrinthRouterBlockEntity))
+                                markedPairs.add(new Pair<>(multi, markedPos));
                         }
                     }
                 }
@@ -1285,6 +1315,10 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
         }
 
         CompoundTag holderNBT = holder.getOrCreateTag();
+        //The Nexus holds the craft while the item is in its slot. Data left from an earlier insert would be
+        // loaded back in below
+        holderNBT.remove("recipeId");
+        holderNBT.remove("alchemyObject");
 
         //Create a data structure that contains all of the bits and bobs we need
         Map<Item, Integer> itemMap = new HashMap<>();
@@ -1365,6 +1399,8 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
                 clearRecipeAfterNextProcess = false;
             }
         } else {
+            //The craft stops here, so save it onto the item before the recipe is gone
+            saveCraftToItem();
             clearRecipeAfterNextProcess = false;
             doDeferredRecipeCheck = false;
             currentRecipe = null;
@@ -1397,7 +1433,8 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
     private void setRecipe(SublimationRecipe sr) {
         if(sr != null) {
             this.doDeferredRecipeCheck = false;
-            if(!sr.equals(this.currentRecipe)) {
+            //A running craft has already used its ingredients, so the recipe can only change while idle
+            if(!sr.equals(this.currentRecipe) && canChangeRecipe()) {
                 this.currentRecipe = sr;
                 this.preservedInput = ItemStack.EMPTY;
                 this.craftingStage = 0;
@@ -1505,6 +1542,11 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
 
     public ItemStack getProgressHolderItem() {
         return itemHandler.getStackInSlot(SLOT_PROGRESS_HOLDER);
+    }
+
+    //A new craft would take over an item left in the progress slot, so that has to be taken out first
+    public boolean canChangeRecipe() {
+        return animStage == ANIM_STAGE_IDLE && getProgressHolderItem().isEmpty();
     }
 
     public static int getScaledSlurry(int pSlurry) {
@@ -1773,6 +1815,9 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
     // SHLORP HANDLING
     ////////////////////
 
+    //TODO: Aranai, you need to make schlorps drop as poofy clouds when you get Digestion going.  Don't forget.
+    // Love, Tera xoxoxo
+
     @Override
     public int satisfy(ItemStack pQuery) {
         int id = super.satisfy(pQuery);
@@ -1835,6 +1880,7 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
     @Override
     public byte setRecipe(ItemStack pStack, Player player) {
         if(pStack.isEmpty()) {
+            saveCraftToItem();
             currentRecipe = null;
             preservedInput = ItemStack.EMPTY;
             return ERROR_CODE_SUCCESS;
@@ -1843,6 +1889,8 @@ public class  AlchemicalNexusBlockEntity extends AbstractMateriaProcessorBlockEn
         final SublimationRecipe sublimationRecipeQuery = SublimationRecipe.getSublimationRecipe(getLevel(), pStack);
         if(sublimationRecipeQuery == null)
             return ERROR_CODE_NO_SUCH_RECIPE;
+        if(!canChangeRecipe() && !sublimationRecipeQuery.equals(currentRecipe))
+            return ERROR_CODE_DEVICE_BUSY;
 
         initiatingPlayer = player.getUUID();
         setRecipeFromOutput(getLevel(), pStack);
