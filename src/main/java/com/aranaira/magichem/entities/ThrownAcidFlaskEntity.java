@@ -1,12 +1,14 @@
 package com.aranaira.magichem.entities;
 
 import com.aranaira.magichem.MagiChemMod;
+import com.aranaira.magichem.data.MagiChemDamageTypes;
 import com.aranaira.magichem.networking.ParticleSpawnAcidFlaskS2CPacket;
 import com.aranaira.magichem.networking.ParticleSpawnAnointingS2CPacket;
 import com.aranaira.magichem.registry.BlockRegistry;
 import com.aranaira.magichem.registry.ItemRegistry;
 import com.aranaira.magichem.registry.MobEffectsRegistry;
 import com.mna.api.capabilities.IPlayerProgression;
+import com.mna.api.entities.DamageHelper;
 import com.mna.api.faction.IFaction;
 import com.mna.api.particles.MAParticleType;
 import com.mna.api.particles.ParticleInit;
@@ -81,6 +83,7 @@ public class ThrownAcidFlaskEntity extends ThrowableItemProjectile implements IE
 
         for(LivingEntity e : allEntitiesInRange) {
             if(e != sourcePlayer) {
+                e.hurt(DamageHelper.createSourcedType(DamageTypes.GENERIC, e.level().registryAccess(), sourcePlayer), 4);
                 MobEffectInstance mei = new MobEffectInstance(MobEffectsRegistry.DISSOLUTION.get(), 600, acidStrength - 1, true, true);
                 e.addEffect(mei);
             }
