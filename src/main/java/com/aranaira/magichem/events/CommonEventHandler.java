@@ -1071,11 +1071,15 @@ public class CommonEventHandler {
                         CompoundTag fromTag = event.getFrom().getTag();
                         CompoundTag toTag = event.getTo().getTag();
                         if(fromTag.contains("spell") && toTag.contains("spell")) {
-                            if(!fromTag.get("spell").equals(toTag.get("spell"))) {
-                                eCap.setCharmTag(event.getIdentifier(), event.getSlotIndex(), toTag);
+                            if(toTag.getInt("charm_charges") != 0) {
+                                if (!fromTag.get("spell").equals(toTag.get("spell"))) {
+                                    eCap.setCharmTag(event.getIdentifier(), event.getSlotIndex(), toTag);
+                                }
                             }
                         } else {
-                            eCap.clearCharmTagInSlot(event.getIdentifier(), event.getSlotIndex());
+                            if(!toTag.contains("charm_charges")) {
+                                eCap.clearCharmTagInSlot(event.getIdentifier(), event.getSlotIndex());
+                            }
                         }
                     }
                 });
