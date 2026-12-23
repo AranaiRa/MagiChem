@@ -1,6 +1,11 @@
 {
 	"replace": false,
 	"values": [
-		"#magichem:materia"
+		"#magichem:materia",
+		"magichem:acid_flask_simple",
+		"magichem:acid_flask_fortis",
+		"magichem:acid_flask_regia",
+		"magichem:acid_flask_vitriol",
+		"magichem:acid_flask_azoth"
 	]
 }
