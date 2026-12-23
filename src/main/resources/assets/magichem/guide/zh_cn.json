@@ -724,7 +724,21 @@
             "color": "dark_purple"
           },
           {
-            "text": "，她会很乐意用这本书与你交换，反之亦然。"
+            "text": "，她会很乐意用这本书与你交换，反之亦然。\n\n原质宝典默认会显示"
+          },
+          {
+            "text": "蒸馏",
+            "color": "dark_purple"
+          },
+          {
+            "text": "配方，但右下角的书签允许你在蒸馏配方与"
+          },
+          {
+            "text": "分离",
+            "color": "dark_purple"
+          },
+          {
+            "text": "配方间切换。"
           }
         ]
       }
@@ -1564,7 +1578,28 @@
             "color": "dark_purple"
           },
           {
-            "text": "。"
+            "text": "。\n\n当设备"
+          },
+          {
+            "text": "未设定配方",
+            "color": "dark_purple"
+          },
+          {
+            "text": "时，可通过手持"
+          },
+          {
+            "text": "空瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "右键设备，或通过设定了"
+          },
+          {
+            "text": "从设备整理原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令的构装体，将输入区的未装瓶原质取出。"
           }
         ]
       },
@@ -1669,7 +1704,28 @@
             "color": "dark_purple"
           },
           {
-            "text": "。"
+            "text": "。\n\n当设备"
+          },
+          {
+            "text": "未设定配方",
+            "color": "dark_purple"
+          },
+          {
+            "text": "时，可透过手持"
+          },
+          {
+            "text": "空瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "右键设备，或透过设定了"
+          },
+          {
+            "text": "从设备整理原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令的构装体，将输入区的未装瓶原质取出。"
           }
         ]
       },
@@ -2789,7 +2845,28 @@
             "color": "dark_purple"
           },
           {
-            "text": "之多。"
+            "text": "之多。\n\n当设备"
+          },
+          {
+            "text": "未设定配方",
+            "color": "dark_purple"
+          },
+          {
+            "text": "时，可通过手持"
+          },
+          {
+            "text": "空瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "右键设备，或通过设定了"
+          },
+          {
+            "text": "从设备整理原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令的构装体，将输入区的未装瓶原质取出。"
           }
         ]
       },
@@ -3046,7 +3123,14 @@
             "color": "dark_purple"
           },
           {
-            "text": "中进行。"
+            "text": "中进行。\n\n结合失败时，输入的原质"
+          },
+          {
+            "text": "不会被消耗",
+            "color": "dark_purple"
+          },
+          {
+            "text": "。"
           }
         ]
       }
@@ -3055,6 +3139,10 @@
       {
         "type": "manaweaving_altar",
         "location": "magichem:manaweaving/fusery"
+      },
+      {
+        "type": "sublimation",
+        "location": "magichem:alchemical_sublimation/magichem/grand_fusery"
       }
     ]
   },
@@ -3179,7 +3267,28 @@
             "color": "dark_purple"
           },
           {
-            "text": "的接口。"
+            "text": "的接口。\n\n当设备"
+          },
+          {
+            "text": "未设定配方",
+            "color": "dark_purple"
+          },
+          {
+            "text": "时，可透过手持"
+          },
+          {
+            "text": "空瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "右键设备，或透过设定了"
+          },
+          {
+            "text": "从设备整理原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令的构装体，将输入区的未装瓶原质取出。"
           }
         ]
       },
@@ -3193,7 +3302,7 @@
         "value": "",
         "json": [
           {
-            "text": "最左侧是一个有十五格槽位的面板，用来选择你要让融合机制作的物品。面板上方的黑色输入栏可以用来筛选配方。当你选择了一个配方，它会同步出现在中间的炼金结合符号的下方，而右下角将出现第二个面板，用来显示每次合成需要消耗的原质种类及数量。\n\n中央的炼金结合符号用来表示目前制作的进度，并会随著制作完成度而逐渐填满。\n\n在炼金结合符号的左侧是十格用来输入原质的槽位。当你选择了一个配方，设备将为配方中所需要的每种原质各保留两格槽位，而配方外的其他种类原质则无法输入。\n\n每当设备创造出复合原质，所使用的原质将被消耗掉，而装原质的瓶子则会被退还到炼金结合符号上方的瓶子输出槽。若瓶子输出槽位已满，则多余的瓶子会被弹出到世界中。"
+            "text": "最左侧是一个有十五格槽位的面板，用来选择你要让融合机制作的物品。面板上方的黑色输入栏可以用来筛选配方。当你选择了一个配方，它会同步出现在中间的炼金结合符号的下方，而右下角将出现第二个面板，用来显示每次合成需要消耗的原质种类及数量。\n\n中央的炼金结合符号用来表示目前制作的进度，并会随著制作完成度而逐渐填满。\n\n在炼金结合符号的左侧是十格用来输入原质的槽位。当你选择了一个配方，设备将为配方中所需要的每种原质各保留两格槽位，而配方外的其他种类原质则无法输入。\n\n每当设备创造出复合原质，所使用的原质将被消耗掉，而装原质的瓶子则会被退还到炼金结合符号上方的瓶子输出槽。若瓶子输出槽位已满，则多余的瓶子会被弹出到世界中。\n\n制作失败会消耗较少量的学术黏浆，但不会消耗输入的原质。"
           }
         ]
       },
@@ -8034,7 +8143,28 @@
             "color": "dark_purple"
           },
           {
-            "text": "以上的能源之环应该足以供应。"
+            "text": "以上的能源之环应该足以供应。\n\n当设备"
+          },
+          {
+            "text": "未设定配方",
+            "color": "dark_purple"
+          },
+          {
+            "text": "时，可透过手持"
+          },
+          {
+            "text": "空瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "右键设备，或透过设定了"
+          },
+          {
+            "text": "从设备整理原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令的构装体，将输入区的未装瓶原质取出。"
           }
         ]
       },
@@ -8238,7 +8368,28 @@
             "color": "dark_purple"
           },
           {
-            "text": "以上的能源之环应该足以供应。"
+            "text": "以上的能源之环应该足以供应。\n\n当设备"
+          },
+          {
+            "text": "未设定配方",
+            "color": "dark_purple"
+          },
+          {
+            "text": "时，可透过手持"
+          },
+          {
+            "text": "空瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "右键设备，或透过设定了"
+          },
+          {
+            "text": "从设备整理原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令的构装体，将输入区的未装瓶原质取出。"
           }
         ]
       },
@@ -8252,7 +8403,7 @@
         "value": "",
         "json": [
           {
-            "text": "最左侧是一个有十五格槽位的面板，用来选择你要让巨型融合机制作的物品。面板上方的黑色输入栏可以用来筛选配方。当你选择了一个配方，它会同步出现在中间的炼金结合符号的下方，而右下角将出现第二个面板，用来显示每次合成需要消耗的原质种类及数量。\n\n中央的炼金结合符号用来表示目前制作的进度，并会随著制作完成度而逐渐填满。\n\n在炼金结合符号的左侧是十格用来输入原质的槽位。当你选择了一个配方，设备将为配方中所需要的每种原质各保留两格槽位，而配方外的其他种类原质则无法输入。\n\n每当设备创造出复合原质，所使用的原质将被消耗掉，而装原质的瓶子则会被退还到炼金结合符号上方的瓶子输出槽。若瓶子输出槽位已满，则多余的瓶子会被弹出到世界中。\n\n最右侧的量表可用来设定设备的FE消耗量（并进而设定其操作时长）。"
+            "text": "最左侧是一个有十五格槽位的面板，用来选择你要让巨型融合机制作的物品。面板上方的黑色输入栏可以用来筛选配方。当你选择了一个配方，它会同步出现在中间的炼金结合符号的下方，而右下角将出现第二个面板，用来显示每次合成需要消耗的原质种类及数量。\n\n中央的炼金结合符号用来表示目前制作的进度，并会随著制作完成度而逐渐填满。\n\n在炼金结合符号的左侧是十格用来输入原质的槽位。当你选择了一个配方，设备将为配方中所需要的每种原质各保留两格槽位，而配方外的其他种类原质则无法输入。\n\n每当设备创造出复合原质，所使用的原质将被消耗掉，而装原质的瓶子则会被退还到炼金结合符号上方的瓶子输出槽。若瓶子输出槽位已满，则多余的瓶子会被弹出到世界中。\n\n制作失败会消耗较少量的学术黏浆，但不会消耗输入的原质。\n\n最右侧的量表可用来设定设备的FE消耗量（并进而设定其操作时长）。"
           }
         ]
       },
@@ -8868,7 +9019,7 @@
           },
           {
             "text": "采集，或是通过用"
-		  },
+          },
           {
             "text": "赋灵粉",
             "color": "dark_purple"
@@ -8937,7 +9088,7 @@
           },
           {
             "text": "采集，或是通过用"
-		  },
+          },
           {
             "text": "赋灵粉",
             "color": "dark_purple"
@@ -10567,7 +10718,14 @@
             "color": "dark_purple"
           },
           {
-            "text": "中获得。\n\n放置在世界中的简单酸不会破坏任何方块。"
+            "text": "中获得。\n\n放置在世界中的简单酸不会破坏任何方块。\n\n对装有水的"
+          },
+          {
+            "text": "溢液之瓮",
+            "color": "dark_purple"
+          },
+          {
+            "text": "使用苛性糖，会将瓮里的水转化成简单酸（前提是你手上有足够多的苛性糖）。"
           }
         ]
       },
@@ -10774,6 +10932,74 @@
       {
         "type": "vitriolation",
         "location": "magichem:vitriolation/magichem/oil_of_vitriol"
+      }
+    ]
+  },
+  "Acid Flasks": {
+    "index": "0",
+    "category": "magichem_wonders",
+    "sections": [
+      {
+        "type": "title",
+        "value": "酸液烧瓶"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "酸液烧瓶",
+            "color": "dark_purple"
+          },
+          {
+            "text": "是一种命中后会破碎的投掷型武器，能向不幸位于落点"
+          },
+          {
+            "text": "两格",
+            "color": "dark_purple"
+          },
+          {
+            "text": "范围内的"
+          },
+          {
+            "text": "敌人泼洒酸液",
+            "color": "dark_purple"
+          },
+          {
+            "text": "。\n\n你无法用酸液烧瓶来伤害自己。\n\n酸液烧瓶可以被制作，也可以在"
+          },
+          {
+            "text": "魔法结构",
+            "color": "dark_purple"
+          },
+          {
+            "text": "、"
+          },
+          {
+            "text": "简单地牢",
+            "color": "dark_purple"
+          },
+          {
+            "text": "及"
+          },
+          {
+            "text": "掠夺者前哨站",
+            "color": "dark_purple"
+          },
+          {
+            "text": "的宝箱里寻获。"
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "crafting",
+        "location": "magichem:shapeless/acid_flask_simple"
+      },
+      {
+        "type": "crafting",
+        "location": "magichem:shapeless/acid_flask_simple_reverse"
       }
     ]
   },
@@ -12641,6 +12867,46 @@
             "text": "。"
           }
         ]
+      },
+      {
+        "type": "title",
+        "value": "寻宝炸弹",
+        "newPage": true
+      },
+      {
+        "type": "item",
+        "location": "magichem:treasure_bomb",
+        "scale": 2
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "投掷后，"
+          },
+          {
+            "text": "寻宝炸弹",
+            "color": "dark_purple"
+          },
+          {
+            "text": "会释出一阵贪婪的爆炸波，以"
+          },
+          {
+            "text": "高等级的时运",
+            "color": "dark_purple"
+          },
+          {
+            "text": "效果破坏附近的方块。附近的生物会受到严重伤害，并且会在被炸弹杀死时掉落"
+          },
+          {
+            "text": "额外掉落物",
+            "color": "dark_purple"
+          },
+          {
+            "text": "。\n\n寻宝炸弹不会对玩家、召唤生物或首领造成伤害。"
+          }
+        ]
       }
     ],
     "related_recipes": [
@@ -13665,39 +13931,25 @@
             "text": "议会拥有一座收藏著他们所积累的一切知识的异次元图书馆。这块奇特的魔法石板以及与之绑定的水晶神器是用来远端连接这座近乎无限的知识宝库的终端。\n\n议会派系法师激活碎片时，会得到无限时长的"
           },
           {
-            "text": "连续施法",
+            "text": "恒常应变",
             "color": "dark_purple"
           },
           {
-            "text": "状态。\n\n连续施法状态生效时，会"
+            "text": "状态。\n\n恒常应变状态生效时，会减少33%所有法术的消耗，并在数秒后"
           },
           {
-            "text": "减少33%的魔力消耗",
+            "text": "消耗经验值",
             "color": "dark_purple"
           },
           {
-            "text": "，并"
+            "text": "来恢复所佩戴的"
           },
           {
-            "text": "缩短所有法术的冷却时间",
+            "text": "紧急护符",
             "color": "dark_purple"
           },
           {
-            "text": "至0.2秒（如果法术包含伤害类型构件，则是0.6秒）。每一发受到连续施法影响的法术都会消耗"
-          },
-          {
-            "text": "经验值",
-            "color": "dark_purple"
-          },
-          {
-            "text": "。冷却时间较长的法术会消耗更多的经验值。\n\n当你的经验值消耗殆尽，连续施法状态便会结束。\n\n至高图书馆碎片每"
-          },
-          {
-            "text": "30分钟",
-            "color": "dark_purple"
-          },
-          {
-            "text": "可激活一次。"
+            "text": "中存储的法术。"
           }
         ]
       },
@@ -13719,25 +13971,18 @@
             "text": "这是铭刻命数的巨轮。支配昼夜更迭与四时流转的法则尽皆铭刻其上，前提是你懂得如何解读它。\n\n仙女派系法师激活日晷时，会得到时长30分钟的"
           },
           {
-            "text": "晨昏之冕",
+            "text": "王者威仪",
             "color": "dark_purple"
           },
           {
-            "text": "状态。晨昏之冕状态生效时，依据目前的时间是白天抑或晚上，"
+            "text": "状态。王者威仪状态生效时，将会召唤"
           },
           {
-            "text": "你所属的王庭将自动进行切换",
+            "text": "灵狐刺客",
             "color": "dark_purple"
           },
           {
-            "text": "。用这个手段切换王庭会同时生成"
-          },
-          {
-            "text": "体型娇小、行动敏捷、力量强大的小精灵们",
-            "color": "dark_purple"
-          },
-          {
-            "text": "供你差遣。\n\n晨昏之冕还会将你标记为预言时刻的仲裁者。启动"
+            "text": "前来刺杀任何胆敢威胁你的敌人。召唤刺客后，需要经过一段短暂的冷却时间，另一位刺客才能现身。\n\n王者威仪还会将你标记为预言时刻的仲裁者。启动"
           },
           {
             "text": "灵知宝珠",
@@ -14226,6 +14471,93 @@
             "text": "。"
           }
         ]
+      },
+      {
+        "type": "title",
+        "value": "蕴法摆饰",
+        "newPage": true
+      },
+      {
+        "type": "item",
+        "location": "magichem:spellwrought_ornament",
+        "scale": 2
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "优秀的"
+          },
+          {
+            "text": "法术复合原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "来源，同时也是一件可被放置的装饰品，对附魔台来说等效于"
+          },
+          {
+            "text": "四个书柜",
+            "color": "dark_purple"
+          },
+          {
+            "text": "。\n\n用来制作摆饰的"
+          },
+          {
+            "text": "法术残渣",
+            "color": "dark_purple"
+          },
+          {
+            "text": "可通过"
+          },
+          {
+            "text": "雷暴",
+            "color": "dark_purple"
+          },
+          {
+            "text": "法术（包括从宝箱里发现的那些）取得。"
+          }
+        ]
+      },
+      {
+        "type": "title",
+        "value": "成堆财富",
+        "newPage": true
+      },
+      {
+        "type": "item",
+        "location": "magichem:pile_of_riches",
+        "scale": 2
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "优秀的"
+          },
+          {
+            "text": "饰物与交易复合原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "来源，同时也是一件可被放置的装饰品。\n\n"
+          },
+          {
+            "text": "钱财",
+            "color": "dark_purple"
+          },
+          {
+            "text": "可通过"
+          },
+          {
+            "text": "打磨",
+            "color": "dark_purple"
+          },
+          {
+            "text": "金粒取得。"
+          }
+        ]
       }
     ],
     "related_recipes": [
@@ -14236,6 +14568,175 @@
       {
         "type": "exaltation",
         "location": "magichem:alchemical_exaltation/magichem/oculotoxin"
+      },
+      {
+        "type": "exaltation",
+        "location": "magichem:alchemical_exaltation/magichem/pile_of_riches"
+      },
+      {
+        "type": "exaltation",
+        "location": "magichem:alchemical_exaltation/magichem/spellwrought_ornament"
+      }
+    ]
+  },
+  "Grim Guide": {
+    "index": "0",
+    "category": "artifice",
+    "tier": 1,
+    "sections": [
+      {
+        "type": "title",
+        "value": "冥途路标"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "冥途路标",
+            "color": "dark_purple"
+          },
+          {
+            "text": "是一种加工版的"
+          },
+          {
+            "text": "标记符文",
+            "color": "dark_purple"
+          },
+          {
+            "text": "，会指向持有者上一次"
+          },
+          {
+            "text": "死亡的位置",
+            "color": "dark_purple"
+          },
+          {
+            "text": "，而非玩家自己选择的地点。\n\n可以将其与"
+          },
+          {
+            "text": "占卜杖",
+            "color": "dark_purple"
+          },
+          {
+            "text": "一起使用，以找出你上一次死亡的地点。它也可用在其他需要标记符文的法术，例如"
+          },
+          {
+            "text": "召回",
+            "color": "dark_purple"
+          },
+          {
+            "text": "法术，或作为"
+          },
+          {
+            "text": "造访仪式",
+            "color": "dark_purple"
+          },
+          {
+            "text": "的目的地。"
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "manaweaving-altar",
+        "location": "magichem:manaweaving/grim_guide"
+      },
+      {
+        "type": "manaweaving-altar",
+        "location": "mna:manaweaving/wellspring_dowsing_rod"
+      }
+    ]
+  },
+  "Nourishing Censer": {
+    "index": "0",
+    "category": "magichem_wonders",
+    "sections": [
+      {
+        "type": "title",
+        "value": "滋养香炉"
+      },
+      {
+        "type": "text",
+        "value": "",
+        "json": [
+          {
+            "text": "滋养香炉",
+            "color": "dark_purple"
+          },
+          {
+            "text": "是一种简单设备，用来将"
+          },
+          {
+            "text": "滋养基础原质",
+            "color": "dark_purple"
+          },
+          {
+            "text": "扩散到附近的农地，以不时加速作物的生长速度。\n\n默认情况下，一个滋养香炉可以监控的范围，是以其为中心，水平往外"
+          },
+          {
+            "text": "8格",
+            "color": "dark_purple"
+          },
+          {
+            "text": "远，上下各"
+          },
+          {
+            "text": "1格",
+            "color": "dark_purple"
+          },
+          {
+            "text": "高，虽然你可以用一组"
+          },
+          {
+            "text": "成对标记符文",
+            "color": "dark_purple"
+          },
+          {
+            "text": "来自订范围。\n\n滋养香炉可以与"
+          },
+          {
+            "text": "瓶中雨云",
+            "color": "dark_purple"
+          },
+          {
+            "text": "及构装体的"
+          },
+          {
+            "text": "灌溉",
+            "color": "dark_purple"
+          },
+          {
+            "text": "指令并用，但如果两个香炉的工作区域有重叠，则"
+          },
+          {
+            "text": "两个香炉都会停止运作",
+            "color": "dark_purple"
+          },
+          {
+            "text": "。\n\n滋养香炉的工作范围集中在较小的区域内时，消耗的原质较少，工作速度也会加快。滋养香炉无法影响总面积大于"
+          },
+          {
+            "text": "900格",
+            "color": "dark_purple"
+          },
+          {
+            "text": "或小于"
+          },
+          {
+            "text": "9格",
+            "color": "dark_purple"
+          },
+          {
+            "text": "的范围。"
+          }
+        ]
+      }
+    ],
+    "related_recipes": [
+      {
+        "type": "crafting",
+        "location": "magichem:shaped/nourishing_censer"
       }
     ]
   },
