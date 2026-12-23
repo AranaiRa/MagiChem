@@ -95,6 +95,8 @@ public class ConstructSetDeviceRecipe extends ConstructAITask<ConstructSetDevice
                                                     this.pushDiagnosticMessage("You don't have the Advancement needed by that recipe. Sorry, boss!", false);
                                                 else if(result == ERROR_CODE_FORBIDDEN_ADVANCEMENT_PRESENT)
                                                     this.pushDiagnosticMessage("You have the Advancement forbidden by that recipe. Sorry, boss!", false);
+                                                else if(result == ERROR_CODE_DEVICE_BUSY)
+                                                    this.pushDiagnosticMessage("The device is in the middle of a craft, so I can't change its recipe yet. Sorry, boss!", false);
                                             }
                                         }
                                     });
@@ -126,6 +128,8 @@ public class ConstructSetDeviceRecipe extends ConstructAITask<ConstructSetDevice
                                             this.pushDiagnosticMessage("You don't have the Advancement needed by that recipe. Sorry, boss!", false);
                                         else if(result == ERROR_CODE_FORBIDDEN_ADVANCEMENT_PRESENT)
                                             this.pushDiagnosticMessage("You have the Advancement forbidden by that recipe. Sorry, boss!", false);
+                                        else if(result == ERROR_CODE_DEVICE_BUSY)
+                                            this.pushDiagnosticMessage("The device is in the middle of a craft, so I can't change its recipe yet. Sorry, boss!", false);
                                     }
                                 }
                             }

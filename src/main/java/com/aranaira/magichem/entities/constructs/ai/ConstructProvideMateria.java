@@ -35,6 +35,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 import static com.aranaira.magichem.entities.constructs.ai.ConstructSortMateriaFromDevice.*;
@@ -81,50 +82,26 @@ public class ConstructProvideMateria extends ConstructAITask<ConstructProvideMat
                     if(doMove(5.0F)) {
                         BlockEntity be = construct.asEntity().level().getBlockEntity(deviceTargetPos);
                         if(be instanceof IMateriaProvisionRequester impr) {
-                            if(impr.needsProvisioning()) {
-                                final HashMap<MateriaItem, List<BlockEntity>> allStorage = getMateriaStorageInRegion();
-                                allStorage.remove(null);
+                            //Some devices still ask for materia while it's on its way, but then have no needs to list
+                            final Map<MateriaItem, Integer> needs = impr.needsProvisioning() ? impr.getProvisioningNeeds() : Map.of();
 
-                                boolean foundTarget = false;
-                                for (MateriaItem materiaProvisionQuery : impr.getProvisioningNeeds().keySet()) {
-                                    for (MateriaItem materiaStorageQuery : allStorage.keySet()) {
-                                        if(materiaProvisionQuery != materiaStorageQuery) continue;
-
-
-
-                                        for(int i=0; i<allStorage.get(materiaStorageQuery).size(); i++) {
-                                            this.filter = materiaProvisionQuery;
-                                            this.jarTargetEntity = allStorage.get(materiaStorageQuery).get(i);
-
-                                            int stock = 0;
-                                            if(jarTargetEntity instanceof AbstractMateriaStorageSingleTypeBlockEntity single) stock = single.getCurrentStock();
-                                            else if(jarTargetEntity instanceof AbstractMateriaStorageMultiTypeBlockEntity multi) stock = multi.getCurrentStock(filter);
-
-                                            boolean leaveOneMode = leaveOneInContainer && materiaStorageQuery == materiaProvisionQuery && stock > 1;
-                                            boolean leaveNoneMode = !leaveOneInContainer && materiaStorageQuery == materiaProvisionQuery;
-
-                                            if(leaveOneMode || leaveNoneMode) {
-                                                foundTarget = true;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                }
-
-                                if(foundTarget) {
-                                    this.phase = ETaskPhase.CREATE_SHLORP;
-                                } else {
-                                    this.pushDiagnosticMessage("I can't find enough "+getTranslatedNameFromItem(this.filter)+" (I need "+impr.getProvisioningNeeds().get(filter)+" more). I'll just wait for a bit!", false);
-                                    this.waitTimer = 41;
-                                    this.phase = ETaskPhase.WAIT_TO_FAIL;
-                                    construct.clearForcedAnimation();
-                                }
-                            } else {
+                            if(needs.isEmpty()) {
                                 this.pushDiagnosticMessage("The device I'm monitoring doesn't need any materia provided right now. I'll just wait for a bit!", false);
                                 this.waitTimer = 41;
                                 this.phase = ETaskPhase.WAIT_TO_FAIL;
                                 construct.clearForcedAnimation();
+                            } else if(findStorageFor(needs)) {
+                                this.phase = ETaskPhase.CREATE_SHLORP;
+                            } else {
+                                this.filter = needs.keySet().iterator().next();
+                                this.pushDiagnosticMessage("I can't find enough "+getTranslatedNameFromItem(this.filter)+" (I need "+needs.get(this.filter)+" more). I'll just wait for a bit!", false);
+                                this.waitTimer = 41;
+                                this.phase = ETaskPhase.WAIT_TO_FAIL;
+                                construct.clearForcedAnimation();
                             }
+                        } else {
+                            //The device was removed on the way
+                            this.phase = ETaskPhase.WAIT_TO_FAIL;
                         }
                     }
                 }
@@ -185,9 +162,8 @@ public class ConstructProvideMateria extends ConstructAITask<ConstructProvideMat
                                                 construct.forceAnimation(Animations.CHANNEL_RIGHT, true);
 
                                             this.pushDiagnosticMessage("I moved " + extracted.getCount() + " " + getTranslatedNameFromItem(this.filter) + " to the device, boss. Shloop!", true);
+                                            this.phase = ETaskPhase.WAIT_AT_DEVICE;
                                         }
-
-                                        this.phase = ETaskPhase.WAIT_AT_DEVICE;
                                     }
                                 }
                                 else if(jarTargetEntity instanceof AbstractMateriaStorageMultiTypeBlockEntity multi) {
@@ -239,14 +215,18 @@ public class ConstructProvideMateria extends ConstructAITask<ConstructProvideMat
                                                     construct.forceAnimation(Animations.CHANNEL_RIGHT, true);
 
                                                 this.pushDiagnosticMessage("I moved " + extracted.getCount() + " " + getTranslatedNameFromItem(this.filter) + " to the device, boss. Shloop!", true);
+                                                this.phase = ETaskPhase.WAIT_AT_DEVICE;
                                             }
-
-                                            this.phase = ETaskPhase.WAIT_AT_DEVICE;
                                         }
                                     }
                                 }
                             }
                         }
+                    }
+                    //Nothing was sent: the device got its materia another way, or the container is empty or gone
+                    if(this.phase == ETaskPhase.CREATE_SHLORP) {
+                        this.waitTimer = 0;
+                        this.phase = ETaskPhase.WAIT_TO_FAIL;
                     }
                 }
                 case WAIT_AT_DEVICE -> {
@@ -291,6 +271,29 @@ public class ConstructProvideMateria extends ConstructAITask<ConstructProvideMat
         return InventoryHelper.getAllMateriaStorageInZone(level,
                 (int)area.minX, (int)area.minY, (int)area.minZ,
                 (int)area.maxX, (int)area.maxY, (int)area.maxZ);
+    }
+
+    //Picks the first container that can spare some of a materia the device needs
+    private boolean findStorageFor(Map<MateriaItem, Integer> pNeeds) {
+        final HashMap<MateriaItem, List<BlockEntity>> allStorage = getMateriaStorageInRegion();
+        allStorage.remove(null);
+        final int mustStay = leaveOneInContainer ? 1 : 0;
+
+        for(MateriaItem need : pNeeds.keySet()) {
+            for(BlockEntity storage : allStorage.getOrDefault(need, List.of())) {
+                int stock = 0;
+                if(storage instanceof AbstractMateriaStorageSingleTypeBlockEntity single) stock = single.getCurrentStock();
+                else if(storage instanceof AbstractMateriaStorageMultiTypeBlockEntity multi) stock = multi.getCurrentStock(need);
+
+                if(stock > mustStay) {
+                    this.filter = need;
+                    this.jarTargetEntity = storage;
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     @Override

@@ -98,6 +98,18 @@ public class PrimeAggregatorMenu extends AbstractContainerMenu {
     ));
 
     @Override
+    public void clicked(int pSlotId, int pButton, ClickType pClickType, Player pPlayer) {
+        //Shift-click and the swap keys move the slot's own stack, so it needs the craft data first
+        if(pSlotId == SLOT_INVENTORY_COUNT + PrimeAggregatorBlockEntity.SLOT_PROGRESS_HOLDER
+                && (pClickType == ClickType.QUICK_MOVE || pClickType == ClickType.SWAP)) {
+            ItemStack progressHolder = slots.get(pSlotId).getItem();
+            if(!progressHolder.isEmpty()) progressHolder.setTag(blockEntity.packCraftDataToTag());
+        }
+
+        super.clicked(pSlotId, pButton, pClickType, pPlayer);
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
         ItemStack result = InventoryHelper.quickMoveStackHandler(pIndex, slots, DIRSPEC, new Vector2i(SLOT_INVENTORY_BEGIN, SLOT_INVENTORY_COUNT), SPEC_FROM_INVENTORY, SPEC_TO_INVENTORY, SPEC_CONTAINER);
 

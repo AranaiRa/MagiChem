@@ -141,6 +141,15 @@ public class AlchemicalNexusMenu extends AbstractContainerMenu {
     private static final Pair<Integer, Vector2i> SPEC_CONTAINER = null;
 
     @Override
+    public void clicked(int pSlotId, int pButton, ClickType pClickType, Player pPlayer) {
+        //The swap keys move the slot's own stack, so it needs the craft data first
+        if(pSlotId == SLOT_INVENTORY_COUNT + SLOT_PROGRESS_HOLDER && pClickType == ClickType.SWAP)
+            blockEntity.saveCraftToItem();
+
+        super.clicked(pSlotId, pButton, pClickType, pPlayer);
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
         CompoundTag nbt = null;
         if(pIndex == SLOT_INVENTORY_COUNT + SLOT_PROGRESS_HOLDER) {
