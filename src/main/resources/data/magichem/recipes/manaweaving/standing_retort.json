@@ -1,7 +1,7 @@
 {
   "type": "mna:manaweaving-recipe",
   "output": "magichem:standing_retort",
-  "tier": 3,
+  "tier": 2,
   "items": [
     "magichem:admixture_thought",
     "magichem:materia_jar",
@@ -12,7 +12,7 @@
     "mna:transmuted_silver"
   ],
   "patterns": [
-    "mna:bolt",
-    "mna:inverted_triangle"
+    "mna:diamond",
+    "mna:knot3"
   ]
 }
