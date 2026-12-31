@@ -4,7 +4,7 @@
   "categories": 32,
   "output_rate": 1.0,
   "batch_size": 1,
-  "object": { "item": "mna:relic_spell_starstrike" },
+  "object": { "item": "mna:relic_spell_summon_battle_chicken" },
   "components": [
     { "item": "magichem:admixture_creature", "count": 53 },
     { "item": "magichem:admixture_sorcery", "count": 42 },
