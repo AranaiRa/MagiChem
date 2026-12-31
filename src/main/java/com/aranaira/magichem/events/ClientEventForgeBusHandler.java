@@ -32,6 +32,7 @@ import com.mna.capabilities.playerdata.progression.PlayerProgressionProvider;
 import com.mna.config.ClientConfigProvider;
 import com.mna.gui.hud.HudElementLayout;
 import com.mna.gui.hud.HudLayouts;
+import com.mna.items.base.IRadialMenuItem;
 import com.mna.tools.render.ModelUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -73,6 +74,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -515,7 +517,7 @@ public class ClientEventForgeBusHandler {
     }
 
     static boolean wisdomToggleWasDown = false;
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onClientTick(ClientTickEvent event) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
@@ -568,7 +570,7 @@ public class ClientEventForgeBusHandler {
                     checkOffhand = false;
                 }
 
-                if (checkOffhand) {
+                if (checkOffhand && !(inHand.getItem() instanceof IRadialMenuItem)) {
                     inHand = mc.player.getOffhandItem();
                     if (inHand.getItem() instanceof SublimationPrimerItem) {
                         mc.setScreen(new SublimationPrimerRadialSelect(true));

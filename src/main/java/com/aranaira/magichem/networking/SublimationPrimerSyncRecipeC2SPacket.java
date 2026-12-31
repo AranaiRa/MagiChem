@@ -30,6 +30,8 @@ public class SublimationPrimerSyncRecipeC2SPacket {
 
         Player player = context.getSender();
         ItemStack itemToModify = player.getInventory().getSelected();
+        if(itemToModify.getItem() != ItemRegistry.SUBLIMATION_PRIMER.get())
+            itemToModify = player.getOffhandItem();
 
         if(itemToModify.getItem() == ItemRegistry.SUBLIMATION_PRIMER.get()) {
             CompoundTag nbt = itemToModify.getOrCreateTag();
